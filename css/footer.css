@@ -1,0 +1,300 @@
+/* ---------- Мобільна версія (макет 375×573) ---------- */
+
+/* Від планшета верхні кути заокруглені, під ними видно білий фон */
+.footer {
+  background: var(--color-white);
+}
+
+.footer__body {
+  display: flex;
+  flex-direction: column;
+  padding: 40px var(--space-m);
+  background: var(--color-bg);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.05em;
+}
+
+.footer__body p {
+  margin: 0;
+}
+
+.footer__title {
+  max-width: 300px; /* рядки як у макеті: More Than / Dentistry A / Reason to Smile */
+  margin: 0 0 0 -4px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.footer__title br {
+  display: none;
+}
+
+.footer__body .footer__lead {
+  max-width: 336px;
+  margin: var(--space-s) 0 0 -1px;
+  font-size: 19px;
+  line-height: 16px;
+}
+
+/* У мобільному макеті графік стоїть над контактами */
+.footer__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-top: 67px;
+}
+
+.footer__hours {
+  order: -1;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__body a {
+  transition: color 0.2s;
+}
+
+.footer__body a:hover {
+  color: var(--color-brand);
+}
+
+.socials--footer {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  margin: 0;
+}
+
+.footer__wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  overflow: visible;
+  fill: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 320.798px;
+  letter-spacing: -0.06em;
+  user-select: none;
+}
+
+/* У мобільному макеті меню у футері немає */
+.footer__nav {
+  display: none;
+}
+
+.footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-m);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.footer__body .footer__copy {
+  margin: 13px -1px 0;
+}
+
+/* ---------- Планшет (окремого макета немає) ---------- */
+
+@media (min-width: 600px) {
+  .footer__body {
+    padding: 72px var(--space-xl) 40px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
+  .footer__title {
+    max-width: none;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .footer__title br {
+    display: inline;
+  }
+
+  .footer__body .footer__lead {
+    max-width: 440px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .footer__info {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 56px;
+  }
+
+  .footer__hours {
+    order: 0;
+  }
+
+  .socials--footer {
+    position: static;
+  }
+
+  .footer__wordmark {
+    margin-top: var(--space-xl);
+  }
+
+  .footer__nav {
+    display: block;
+    margin-top: var(--space-xl);
+  }
+
+  .footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    margin: 0;
+  }
+
+  .footer__body .footer__copy {
+    justify-content: flex-start;
+    gap: 0 0.25em;
+    margin: var(--space-l) 0 0;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×799) ---------- */
+
+@media (min-width: 1100px) {
+  .footer__body {
+    --u: min(calc(100vw / 1920), 1px);
+    position: relative;
+    display: block;
+    max-width: 1920px;
+    height: calc(799 * var(--u));
+    margin: 0 auto;
+    padding: 0;
+    font-size: max(14px, calc(18 * var(--u)));
+    line-height: 1.5;
+  }
+
+  .footer__head,
+  .footer__info > *,
+  .footer__wordmark,
+  .footer__nav,
+  .footer__body .footer__copy {
+    position: absolute;
+    margin: 0;
+  }
+
+  .footer__head {
+    display: contents;
+  }
+
+  .footer__title {
+    position: absolute;
+    top: calc(162 * var(--u));
+    left: calc(65 * var(--u));
+    margin: 0;
+    font-size: calc(72 * var(--u));
+    line-height: calc(53 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .footer__body .footer__lead {
+    position: absolute;
+    top: calc(298 * var(--u));
+    left: calc(71 * var(--u));
+    max-width: 22.2em;
+    margin: 0;
+    font-size: max(15px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .footer__info {
+    display: contents;
+  }
+
+  .footer__contacts,
+  .footer__hours {
+    top: calc(327 * var(--u));
+  }
+
+  .footer__contacts {
+    left: calc(959 * var(--u));
+  }
+
+  .footer__hours {
+    left: calc(1476 * var(--u));
+  }
+
+  .footer__contacts p,
+  .footer__hours p:first-child {
+    margin-bottom: calc(4 * var(--u));
+  }
+
+  .footer__info > .socials--footer {
+    position: absolute;
+    top: calc(268 * var(--u));
+    right: calc(72 * var(--u));
+    gap: calc(8 * var(--u));
+  }
+
+  .socials--footer a,
+  .socials--footer img {
+    width: max(32px, calc(40 * var(--u)));
+    height: max(32px, calc(40 * var(--u)));
+  }
+
+  .footer__wordmark {
+    top: calc(444 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(1776 * var(--u));
+  }
+
+  .footer__nav {
+    top: calc(704 * var(--u));
+    left: calc(71 * var(--u));
+  }
+
+  .footer__nav ul {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: start;
+    gap: 0;
+  }
+
+  /* Крок пунктів як у макеті: x = 71, 336, 515, 731, 960 */
+  .footer__nav li:nth-child(1) {
+    width: calc(265 * var(--u));
+  }
+
+  .footer__nav li:nth-child(2) {
+    width: calc(179 * var(--u));
+  }
+
+  .footer__nav li:nth-child(3) {
+    width: calc(216 * var(--u));
+  }
+
+  .footer__nav li:nth-child(4) {
+    width: calc(229 * var(--u));
+  }
+
+  .footer__body .footer__copy {
+    top: calc(704 * var(--u));
+    right: calc(96 * var(--u));
+    flex-wrap: nowrap;
+    font-size: max(13px, calc(17 * var(--u)));
+    line-height: 1.6;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+}

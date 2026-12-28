@@ -16,7 +16,7 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq, footer
 js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ)
 assets/  fonts, icons, images
 ```
@@ -40,10 +40,8 @@ assets/  fonts, icons, images
 - [x] Smile Transformations
 - [x] Testimonials
 - [x] FAQ
-- [ ] Footer
+- [x] Footer
 - [ ] Модальні вікна
-
-Нереалізовані секції є в `index.html` порожніми заглушками, щоб пункти меню мали куди вести.
 
 ## Що треба замінити перед публікацією
 

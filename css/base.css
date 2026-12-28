@@ -152,7 +152,3 @@ button {
 .pager button[aria-current="true"] {
   color: var(--color-dark);
 }
-
-.stub {
-  min-height: 100svh;
-}
