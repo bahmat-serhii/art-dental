@@ -49,6 +49,6 @@ assets/  fonts, icons, images
 
 - посилання на WhatsApp, Telegram, Instagram (зараз `#`);
 - телефон та email із макета (`hello@artdental.example` — приклад);
-- текст «Monday – Fri:day» перенесено з макета дослівно.
+- у макеті описка «Monday – Fri:day», на сайті виправлено на «Monday – Friday».
 
 Шрифти Ysabeau SC, Onest та Inter — з Google Fonts (SIL Open Font License), лежать локально.
