@@ -1,0 +1,547 @@
+/* ---------- Мобільна версія (макети 1:840, 1:895) — на весь екран ---------- */
+
+.modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.modal::backdrop {
+  background: rgb(18 24 35 / 52%);
+}
+
+.modal__inner {
+  position: relative;
+  padding: 20px 20px var(--space-l);
+}
+
+/* Показуємо лише те, що належить поточному режиму */
+.modal[data-mode="book"] [data-for="ask"],
+.modal[data-mode="ask"] [data-for="book"],
+.modal.is-done :is(.modal__head, .modal__tabs, .modal__form),
+.modal [hidden],
+.modal__wide,
+.modal__dentist,
+.modal__signature {
+  display: none;
+}
+
+.modal__close {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.modal__close img {
+  rotate: -90deg;
+}
+
+.modal__aside {
+  height: 40px;
+}
+
+.modal .logo {
+  --k: 0.73;
+}
+
+.modal .logo__descr,
+.modal .logo__spark {
+  display: none;
+}
+
+.modal__title {
+  margin: 3px 0 0;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 49px;
+  letter-spacing: -0.07em;
+}
+
+/* Заголовок і повідомлення отримують фокус лише програмно */
+.modal__title:focus,
+.modal__done h3:focus {
+  outline: none;
+}
+
+.modal__lead {
+  margin-top: var(--space-2xs);
+  font-size: 18px;
+  line-height: 18px;
+  letter-spacing: -0.05em;
+}
+
+.modal__tabs {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-top: 48px;
+  padding: var(--space-2xs);
+  border-radius: 100px;
+  background: var(--color-bg);
+}
+
+.modal__tabs button {
+  flex: 1;
+  height: 44px;
+  border-radius: 100px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.modal__tabs button[aria-selected="true"] {
+  background: var(--color-white);
+  box-shadow: 0 1px 4px rgb(24 44 73 / 12%);
+  color: var(--color-dark);
+  font-weight: 500;
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-xl);
+}
+
+.modal__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.field label {
+  color: var(--color-dark);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.field__box {
+  position: relative;
+}
+
+.field__control {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid var(--color-bg);
+  border-radius: var(--radius-s);
+  appearance: none;
+  background: var(--color-white);
+  color: var(--color-text);
+  font: 400 16px/20px var(--font-body);
+  text-overflow: ellipsis;
+}
+
+.field__control::placeholder {
+  color: var(--color-text);
+  opacity: 1;
+}
+
+textarea.field__control {
+  height: 198px;
+  padding-top: var(--space-s);
+  resize: none;
+}
+
+select.field__control {
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.field__control:focus-visible {
+  outline-offset: 0;
+}
+
+.field__control[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.field__chevron,
+.field__placeholder {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.field__chevron {
+  right: 13px;
+}
+
+.field__placeholder {
+  left: 14px;
+  font-size: 16px;
+}
+
+/* Власний плейсхолдер замість «дд.мм.рррр», поки дату не вибрано */
+.field__box--date .field__control {
+  cursor: pointer;
+}
+
+.field__box--date .field__control::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.field__box--date .field__control::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.field__box--date .field__control:not(:focus, .has-value)::-webkit-datetime-edit {
+  opacity: 0;
+}
+
+.field__box--date .field__control:not(:focus, .has-value) {
+  color: transparent;
+}
+
+.field__box--date .field__control:is(:focus, .has-value) ~ .field__placeholder {
+  display: none;
+}
+
+.field__error {
+  color: #c62828;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.modal__submit {
+  width: 100%;
+  min-height: 64px;
+  margin-top: 54px;
+}
+
+/* Відстані з макета «Ask a question» */
+.modal[data-mode="ask"] .modal__tabs {
+  margin-top: 46px;
+}
+
+.modal[data-mode="ask"] .modal__submit {
+  min-height: 63px;
+  margin-top: 66px;
+}
+
+/* Повідомлення після перевірки форми (у макеті його немає) */
+.modal__done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding-top: 64px;
+}
+
+.modal__done h3 {
+  margin: 0;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.modal__done p {
+  font-size: 18px;
+  line-height: 23px;
+  letter-spacing: -0.03em;
+}
+
+.modal__done .button {
+  min-width: 180px;
+  margin-top: var(--space-m);
+}
+
+/* ---------- Планшет: та сама колонка у вікні по центру ---------- */
+
+@media (min-width: 600px) {
+  .modal {
+    width: 480px;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    border-radius: 28px;
+    box-shadow: 0 20px 64px rgb(14 20 31 / 29%);
+  }
+}
+
+/* ---------- Десктоп (макети 1:717, 1:787) — вікно 928×694 ---------- */
+
+@media (min-width: 1100px) {
+  .modal {
+    width: 928px;
+  }
+
+  .modal__inner {
+    min-height: 694px;
+    padding: 0;
+  }
+
+  .modal__aside {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 300px;
+    height: auto;
+  }
+
+  .modal .logo {
+    position: absolute;
+    top: 32px;
+    left: 28px;
+  }
+
+  .modal .logo__descr,
+  .modal .logo__spark {
+    display: block;
+  }
+
+  .modal__signature {
+    position: absolute;
+    bottom: 32px;
+    left: 28px;
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .modal[data-mode="book"] .modal__dentist {
+    position: absolute;
+    top: 133px;
+    left: 28px;
+    display: block;
+    width: 244px;
+    margin: 0;
+  }
+
+  .modal__portrait {
+    height: 357px;
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+
+  .modal__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .modal__dentist figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin-top: var(--space-m);
+    letter-spacing: -0.05em;
+  }
+
+  .modal__dentist figcaption span:first-child {
+    color: var(--color-dark);
+    font-size: 24px;
+    line-height: 21px;
+  }
+
+  .modal__dentist figcaption span:last-child {
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .modal__main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 694px;
+    margin-left: 300px;
+    padding: 0 40px 35px;
+  }
+
+  .modal[data-mode="ask"] .modal__main {
+    width: 628px;
+    margin-left: 187px;
+  }
+
+  .modal__close {
+    top: 32px;
+    right: 40px;
+  }
+
+  .modal[data-mode="ask"]:not(.is-done) .modal__close {
+    top: 63px;
+    right: 153px;
+  }
+
+  .modal__head {
+    height: 150px;
+    padding-top: 3px;
+  }
+
+  .modal[data-mode="ask"] .modal__head {
+    height: 199px;
+    padding-top: 35px;
+  }
+
+  .modal__title {
+    margin: 0 0 0 -7px;
+    font-size: 72px;
+    line-height: 86px;
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .modal[data-mode="ask"] .modal__title {
+    margin-left: 0;
+  }
+
+  .modal__lead {
+    margin: -2px 0 0 -7px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .modal[data-mode="ask"] .modal__lead {
+    margin: 20px 0 0;
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  .modal__wide {
+    display: inline;
+  }
+
+  .modal__narrow {
+    display: none;
+  }
+
+  .modal__tabs {
+    margin-top: 44px;
+  }
+
+  .modal[data-mode="ask"] .modal__tabs {
+    margin-top: 22px;
+  }
+
+  .modal__tabs button,
+  .modal__tabs button[aria-selected="true"] {
+    color: var(--color-text);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.05em;
+  }
+
+  .modal__tabs button[aria-selected="true"] {
+    box-shadow: 0 1px 5px rgb(24 44 73 / 12%);
+  }
+
+  .modal__form {
+    flex: 1;
+    margin-top: 44px;
+  }
+
+  .modal[data-mode="ask"] .modal__form {
+    margin-top: 22px;
+  }
+
+  .modal__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 14px;
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .field label {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 21px;
+    letter-spacing: -0.05em;
+  }
+
+  .field__control {
+    height: 50px;
+    border-radius: var(--radius-card);
+    color: var(--color-dark);
+    font-size: 18px;
+  }
+
+  .field__control::placeholder,
+  select.field__control:invalid,
+  .field__placeholder {
+    color: #525e6e;
+    font-size: 16px;
+  }
+
+  textarea.field__control {
+    height: 143px;
+    padding-top: 13px;
+    font-size: 16px;
+  }
+
+  .field__box--date .field__chevron {
+    display: none;
+  }
+
+  /* Помилка стоїть у проміжку між рядками й не зсуває форму */
+  .field__error {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
+  }
+
+  .modal__submit,
+  .modal[data-mode="ask"] .modal__submit {
+    align-self: flex-start;
+    width: auto;
+    min-height: 63px;
+    margin-top: auto;
+    padding: 0 44px;
+  }
+
+  /* Лінія над кнопкою у вікні запитання */
+  .modal[data-mode="ask"] .modal__fields {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--color-bg);
+  }
+
+  .modal__done {
+    flex: 1;
+    justify-content: center;
+    padding: 64px 0;
+  }
+
+  .modal__done h3 {
+    font-size: 72px;
+    letter-spacing: -0.09em;
+  }
+}

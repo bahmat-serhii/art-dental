@@ -16,8 +16,8 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq, footer
-js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ)
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq, footer, modal
+js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ), modal.js — вікна запису й запитання
 assets/  fonts, icons, images
 ```
 
@@ -41,11 +41,12 @@ assets/  fonts, icons, images
 - [x] Testimonials
 - [x] FAQ
 - [x] Footer
-- [ ] Модальні вікна
+- [x] Модальні вікна (демо: форми нічого не надсилають і не зберігають)
 
 ## Що треба замінити перед публікацією
 
 - посилання на WhatsApp, Telegram, Instagram (зараз `#`);
+- форми у модальних вікнах: підключити бекенд і прибрати демо-повідомлення;
 - відповіді FAQ на питання 01, 03, 04, 05 (у макеті їх немає, панелі порожні);
 - телефон та email із макета (`hello@artdental.example` — приклад);
 - у макеті описка «Monday – Fri:day», на сайті виправлено на «Monday – Friday».
