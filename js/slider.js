@@ -1,14 +1,13 @@
-// Слайдер лікарів. Свайп — нативне прокручування зі scroll-snap,
+// Слайдери (лікарі, випадки до/після). Свайп — нативне прокручування зі scroll-snap,
 // тут лише стрілки клавіатури, лічильник та індикатор прогресу.
-(() => {
-  const slider = document.querySelector('.team__slider');
-  const track = slider.querySelector('.team__track');
-  const slides = [...track.querySelectorAll('.team__slide')];
-  const numbers = [...slider.querySelectorAll('.team__pager button')];
-  const progress = slider.querySelector('.team__progress span');
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const track = slider.querySelector('[data-track]');
+  const slides = [...track.children];
+  const numbers = [...slider.querySelectorAll('[data-pager] button')];
+  const progress = slider.querySelector('[data-progress] span');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let current = 1; // у макеті активний другий слайд
+  let current = Number(slider.dataset.start) - 1; // активний слайд, як у макеті
   let timer;
 
   const position = (index) => {
@@ -58,4 +57,4 @@
 
   // Спрацьовує і на старті, і при зміні ширини вікна
   new ResizeObserver(() => go(current, true)).observe(track);
-})();
+});

@@ -183,44 +183,6 @@
   margin-top: var(--space-l);
 }
 
-.team__pager {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2xs);
-}
-
-.team__progress {
-  width: 97px;
-  height: 3px;
-  margin: 12px 20px 0 0;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-}
-
-.team__progress span {
-  display: block;
-  width: 50%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-brand);
-  transition: width 0.3s;
-}
-
-.team__pager button {
-  min-width: 17px;
-  color: var(--color-bg);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 30px;
-  letter-spacing: -0.05em;
-}
-
-.team__pager button[aria-current="true"] {
-  color: var(--color-dark);
-}
-
 /* ---------- Планшет (окремого макета немає) ---------- */
 
 @media (min-width: 600px) and (max-width: 1099.98px) {

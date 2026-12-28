@@ -16,8 +16,9 @@
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/team.css">
   <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/smiles.css">
   <script src="js/main.js" defer></script>
-  <script src="js/team.js" defer></script>
+  <script src="js/slider.js" defer></script>
   <script src="js/journey.js" defer></script>
 </head>
 <body>
@@ -246,14 +247,14 @@
         <p class="about__caption">A Space Where You Feel Safe</p>
       </div>
     </section>
-    <section class="team" id="team" aria-labelledby="team-title">
+    <section class="team" id="team" data-slider data-start="2" aria-labelledby="team-title">
       <div class="team__head">
         <h2 class="team__title" id="team-title">Meet the People Behind Your Smile</h2>
         <p class="team__lead">Experienced professionals, a thoughtful approach, and care that starts with understanding you.</p>
       </div>
 
       <div class="team__slider" role="group" aria-roledescription="carousel" aria-label="Our Team">
-        <ul class="team__track" tabindex="0">
+        <ul class="team__track" tabindex="0" data-track>
           <li class="team__slide doctor doctor--photo">
             <img class="doctor__photo tinted-img" src="assets/images/doctor-2.webp" alt="A dentist with long fair hair in a white coat" width="836" height="1360" loading="lazy">
             <img class="doctor__glow doctor__glow--top" src="assets/icons/glow-480.svg" alt="" width="635" height="491">
@@ -303,8 +304,8 @@
 
         <div class="team__footer">
           <p class="team__note">We’re here to listen, answer your questions, and help you feel confident about your dental care.</p>
-          <div class="team__pager">
-            <span class="team__progress" aria-hidden="true"><span></span></span>
+          <div class="pager team__pager" data-pager>
+            <span class="pager__progress team__progress" aria-hidden="true" data-progress><span></span></span>
             <button type="button" data-slide="1" aria-label="Slide 1">1</button>
             <button type="button" data-slide="2" aria-label="Slide 2" aria-current="true">2</button>
             <button type="button" data-slide="3" aria-label="Slide 3">3</button>
@@ -373,7 +374,44 @@
         <p class="journey__caption journey__caption--bottom">Clear Steps.</p>
       </div>
     </section>
-    <section class="stub" id="smile-transformations" aria-label="Smile Transformations"></section>
+    <section class="smiles" id="smile-transformations" aria-labelledby="smiles-title" data-slider data-start="1">
+      <div class="smiles__head">
+        <h2 class="smiles__title" id="smiles-title">Every Smile Has a Story</h2>
+        <p class="smiles__lead">Explore smile transformations and discover what personalized dental care can achieve.</p>
+      </div>
+
+      <div class="smiles__body" role="group" aria-roledescription="carousel" aria-label="Smile Transformations">
+        <div class="smiles__copy">
+          <p class="smiles__motto">Every smile is unique<span>.</span></p>
+          <p class="smiles__text">Explore selected patient cases to understand the treatment process and the possibilities of personalized dental care.</p>
+        </div>
+
+        <ul class="smiles__track" tabindex="0" data-track>
+          <li class="smiles__case">
+            <figure>
+              <picture class="smiles__photo tinted">
+                <img src="assets/images/smile-1.webp" alt="Case 1, before and after: a chipped front tooth restored" width="1242" height="1014" loading="lazy">
+              </picture>
+              <figcaption><span>Before</span> <span>After</span></figcaption>
+            </figure>
+          </li>
+          <li class="smiles__case">
+            <figure>
+              <picture class="smiles__photo tinted">
+                <img src="assets/images/smile-2.webp" alt="Case 2, before and after: crooked teeth aligned" width="1242" height="1014" loading="lazy">
+              </picture>
+              <figcaption><span>Before</span> <span>After</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="pager smiles__pager" data-pager>
+          <span class="pager__progress" aria-hidden="true" data-progress><span></span></span>
+          <button type="button" data-slide="1" aria-label="Slide 1" aria-current="true">1</button>
+          <button type="button" data-slide="2" aria-label="Slide 2">2</button>
+        </div>
+      </div>
+    </section>
     <section class="stub" id="testimonials" aria-label="Testimonials"></section>
     <section class="stub" id="faq" aria-label="FAQ"></section>
   </main>

@@ -1,0 +1,296 @@
+/* ---------- Мобільна версія (макет 375) ---------- */
+
+.smiles {
+  padding: 64px 0;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.smiles__head,
+.smiles__copy,
+.smiles__pager {
+  padding: 0 var(--space-m);
+}
+
+.smiles__title {
+  max-width: 265px;
+  margin: 0 0 0 -3px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.smiles__lead {
+  max-width: 290px;
+  margin-top: var(--space-s);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+/* На телефоні: девіз, картки, пояснення, лічильник */
+.smiles__body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 48px;
+}
+
+.smiles__copy {
+  display: contents;
+}
+
+.smiles__motto,
+.smiles__text {
+  padding: 0 var(--space-m);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.smiles__motto {
+  order: 0;
+  text-align: right;
+}
+
+.smiles__motto span {
+  display: none; /* на мобільному макеті без крапки */
+}
+
+.smiles__track {
+  order: 1;
+  position: relative;
+  display: flex;
+  gap: var(--space-m);
+  margin: var(--space-m) 0 0;
+  padding: 0 var(--space-m) var(--space-2xs); /* нижні виносні літери підписів */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--space-m);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.smiles__track::-webkit-scrollbar {
+  display: none;
+}
+
+.smiles__track:focus-visible {
+  outline-offset: -2px;
+}
+
+.smiles__case {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.smiles__case figure {
+  position: relative;
+  margin: 0;
+}
+
+.smiles__photo {
+  aspect-ratio: 621 / 507;
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+}
+
+.smiles__photo img {
+  width: 100%;
+  height: 100%;
+}
+
+.smiles__case figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2xs);
+  padding: 0 1px 0 2px;
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.smiles__text {
+  order: 2;
+  margin-top: 28px;
+}
+
+.smiles__pager {
+  order: 3;
+  margin-top: var(--space-l);
+}
+
+/* ---------- Планшет і десктоп: підписи на самому фото ---------- */
+
+@media (min-width: 600px) {
+  .smiles__photo {
+    border-radius: var(--radius-card);
+  }
+
+  .smiles__case figcaption {
+    position: absolute;
+    right: var(--space-l);
+    bottom: var(--space-l);
+    left: var(--space-l);
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .smiles__motto span {
+    display: inline;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .smiles {
+    padding: 96px 0 64px;
+  }
+
+  .smiles__head,
+  .smiles__motto,
+  .smiles__text,
+  .smiles__pager {
+    padding: 0 var(--space-xl);
+  }
+
+  .smiles__title {
+    max-width: 390px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .smiles__lead {
+    max-width: 443px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .smiles__motto {
+    text-align: left;
+  }
+
+  .smiles__motto,
+  .smiles__text {
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .smiles__text {
+    max-width: 520px;
+  }
+
+  /* Активна картка по центру, сусідня визирає збоку */
+  .smiles__track {
+    padding: 0 max(var(--space-xl), 50% - 260px);
+    scroll-padding-left: max(var(--space-xl), 50% - 260px);
+  }
+}
+
+/* ---------- Десктоп (макет 1920×962) ---------- */
+
+@media (min-width: 1100px) {
+  .smiles {
+    --u: min(calc(100vw / 1920), 1px);
+    padding: calc(172 * var(--u)) 0 calc(72 * var(--u));
+  }
+
+  /* Текст тримається в межах 1920, а стрічка фото — до правого краю екрана */
+  .smiles__head {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding: 0 calc(72 * var(--u));
+  }
+
+  .smiles__title {
+    position: relative;
+    top: calc(5 * var(--u));
+    max-width: none;
+    margin: 0 0 0 calc(747 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(85 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .smiles__lead {
+    max-width: max(340px, calc(425 * var(--u)));
+    margin: calc(8 * var(--u)) 0 0 calc(753 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .smiles__body {
+    --side: max(0px, (100% - 1920px) / 2);
+    position: relative;
+    display: block;
+    margin-top: calc(80 * var(--u));
+  }
+
+  .smiles__copy {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: max(0px, calc((100% - 1920px) / 2));
+    width: max(300px, calc(485 * var(--u)));
+    padding: 0 0 0 calc(72 * var(--u));
+  }
+
+  .smiles__motto,
+  .smiles__text {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  /* Активна картка стоїть на x = 588; лівіше стрічка не заходить на текст */
+  .smiles__track {
+    gap: calc(18 * var(--u));
+    margin: 0 0 0 calc(var(--side) + 588 * var(--u));
+    padding: 0 calc(100% - var(--side) - (588 + 621) * var(--u)) 0 0;
+    scroll-padding-left: 0;
+  }
+
+  .smiles__case {
+    flex: 0 0 calc(621 * var(--u));
+  }
+
+  .smiles__photo {
+    border-radius: calc(20 * var(--u));
+  }
+
+  .smiles__case figcaption {
+    right: calc(24 * var(--u));
+    bottom: calc(24 * var(--u));
+    left: calc(24 * var(--u));
+    font-size: max(16px, calc(28 * var(--u)));
+    line-height: 1.07;
+  }
+
+  .smiles__pager {
+    position: absolute;
+    bottom: calc(-6 * var(--u));
+    left: max(0px, calc((100% - 1920px) / 2));
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0 0 0 calc(72 * var(--u));
+  }
+
+  .smiles__pager .pager__progress {
+    width: calc(240 * var(--u));
+    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+  }
+
+  .smiles__pager button {
+    font-size: max(20px, calc(28 * var(--u)));
+  }
+}
