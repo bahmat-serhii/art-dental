@@ -1,0 +1,252 @@
+/* ---------- Мобільна версія (макет 375) ---------- */
+
+.why {
+  padding: 116px var(--space-m) 40px;
+  background: var(--color-white);
+}
+
+.why__title {
+  max-width: 320px;
+  margin: 0 0 0 -2px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.why__lead {
+  max-width: 320px;
+  margin-top: var(--space-s);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.why__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 64px;
+}
+
+/* Цифра навмисно обрізана знизу, як у макеті */
+.feature__number {
+  height: 61px;
+  margin-left: -5px;
+  overflow: hidden;
+  color: var(--color-bg);
+  font-weight: 500;
+  font-size: 106px;
+  line-height: 72px;
+  letter-spacing: -0.03em;
+}
+
+.feature__number span {
+  display: block;
+  padding-top: 8px;
+}
+
+.feature__title {
+  margin: 13px 0 0;
+  color: var(--color-dark);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 21px;
+  letter-spacing: -0.05em;
+}
+
+.feature__text {
+  margin-top: var(--space-2xs);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+/* Ширини з макета, щоб рядки переносились так само */
+.feature--care .feature__text { max-width: 264px; }
+.feature--tech .feature__text { max-width: 289px; }
+.feature--approach .feature__text { max-width: 246px; }
+.feature--schedule .feature__text { max-width: 219px; }
+
+.why__consult {
+  aspect-ratio: 343 / 232;
+  border-radius: var(--radius-s);
+}
+
+.why__consult img,
+.why__gentle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.why__gentle img {
+  object-position: center;
+}
+
+.why__gentle {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin: -8px 0 0;
+}
+
+.why__gentle-photo {
+  width: 62.4%; /* 214 з 343 */
+  aspect-ratio: 214 / 124;
+  border-radius: var(--radius-s);
+}
+
+.why__gentle figcaption {
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- Планшет (окремого макета немає) ---------- */
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .why {
+    padding: 96px var(--space-xl) 64px;
+  }
+
+  .why__title {
+    max-width: 480px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .why__lead {
+    max-width: 347px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px var(--space-l);
+  }
+
+  .why__consult {
+    grid-column: 1 / -1;
+    aspect-ratio: 754 / 560;
+    border-radius: var(--radius-card);
+  }
+
+  .why__gentle {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .why__gentle-photo {
+    width: 50%;
+    aspect-ratio: 371 / 269;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1141) ---------- */
+
+@media (min-width: 1100px) {
+  .why {
+    --u: min(calc(100vw / 1920), 1px);
+    padding: calc(72 * var(--u)) calc(72 * var(--u)) calc(97 * var(--u));
+  }
+
+  .why > * {
+    max-width: calc(1776 * var(--u));
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .why__title {
+    max-width: none;
+    margin: 0 0 0 calc(752 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(85 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .why__lead {
+    max-width: max(280px, calc(347 * var(--u)));
+    margin: calc(8 * var(--u)) 0 0 calc(752 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  /* Колонки й ряди повторюють координати макета */
+  .why__grid {
+    grid-template-columns: 754fr 132fr 518fr 372fr;
+    grid-template-rows: minmax(calc(190 * var(--u)), auto) minmax(calc(426 * var(--u)), auto) auto;
+    gap: 0;
+    align-items: start;
+    margin-top: calc(84 * var(--u));
+  }
+
+  .feature--care { grid-area: 1 / 1; }
+  .feature--tech { grid-area: 2 / 3; }
+  .feature--approach { grid-area: 3 / 3; }
+  .feature--schedule { grid-area: 3 / 4; }
+
+  .why__consult {
+    grid-area: 1 / 1 / 4 / 2;
+    aspect-ratio: 754 / 560;
+    margin-top: calc(194 * var(--u));
+    border-radius: calc(20 * var(--u));
+  }
+
+  .why__gentle {
+    grid-area: 1 / 4 / 3 / 5;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: calc(15 * var(--u));
+    margin: calc(3 * var(--u)) 0 0;
+  }
+
+  .why__gentle-photo {
+    width: 100%;
+    aspect-ratio: 371 / 269;
+    border-radius: calc(20 * var(--u));
+  }
+
+  .why__gentle figcaption {
+    font-size: max(16px, calc(21 * var(--u)));
+  }
+
+  .feature__number {
+    height: calc(61 * var(--u));
+    margin-left: calc(-4 * var(--u));
+    font-size: calc(106 * var(--u));
+    line-height: calc(72 * var(--u));
+    letter-spacing: -0.05em;
+  }
+
+  .feature__number span {
+    padding-top: calc(8 * var(--u));
+  }
+
+  .feature__title {
+    margin-top: calc(8 * var(--u));
+    font-weight: 500;
+    font-size: max(20px, calc(28 * var(--u)));
+    line-height: 1.07;
+  }
+
+  .feature__text {
+    margin-top: calc(4 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.95;
+  }
+
+  .feature--care .feature__text { max-width: max(230px, calc(300 * var(--u))); }
+  .feature--tech .feature__text { max-width: max(260px, calc(340 * var(--u))); }
+  .feature--approach .feature__text { max-width: max(230px, calc(300 * var(--u))); }
+  .feature--schedule .feature__text { max-width: max(190px, calc(252 * var(--u))); }
+}

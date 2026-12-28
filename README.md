@@ -16,7 +16,7 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why
 js/      main.js — мобільне меню
 assets/  fonts, icons, images
 ```
@@ -32,7 +32,7 @@ assets/  fonts, icons, images
 ## Стан
 
 - [x] Header, Home, мобільне меню
-- [ ] Why Choose Us
+- [x] Why Choose Us
 - [ ] Dental Care
 - [ ] About Us
 - [ ] Our Team

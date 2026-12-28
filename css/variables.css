@@ -21,6 +21,7 @@
   --space-xl: 32px;
 
   /* Радіуси */
+  --radius-s: 12px;
   --radius-card: 20px;
   --radius-pill: 60px;
 }

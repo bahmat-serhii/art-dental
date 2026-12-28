@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/why.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -140,8 +141,47 @@
       </div>
     </section>
 
+    <section class="why" id="why-choose-us" aria-labelledby="why-title">
+      <div class="why__head">
+        <h2 class="why__title" id="why-title">Your Comfort is Our Priority</h2>
+        <p class="why__lead">Modern dentistry, thoughtful care, and exceptional attention to every detail.</p>
+      </div>
+
+      <div class="why__grid">
+        <article class="feature feature--care">
+          <p class="feature__number" aria-hidden="true"><span>01</span></p>
+          <h3 class="feature__title">Patient-First Care</h3>
+          <p class="feature__text">Clear communication and attentive care at every step.</p>
+        </article>
+        <article class="feature feature--tech">
+          <p class="feature__number" aria-hidden="true"><span>02</span></p>
+          <h3 class="feature__title">Modern Technology</h3>
+          <p class="feature__text">Advanced dental solutions for precise diagnostics and treatment.</p>
+        </article>
+        <picture class="why__consult tinted">
+          <source media="(min-width: 600px)" srcset="assets/images/consultation-desktop.webp" width="1508" height="1120">
+          <img src="assets/images/consultation-mobile.webp" alt="A dentist talking with a patient across a desk" width="1029" height="696" loading="lazy">
+        </picture>
+        <article class="feature feature--approach">
+          <p class="feature__number" aria-hidden="true"><span>03</span></p>
+          <h3 class="feature__title">Personalized Approach</h3>
+          <p class="feature__text">We tailor every treatment plan to your needs and goals.</p>
+        </article>
+        <article class="feature feature--schedule">
+          <p class="feature__number" aria-hidden="true"><span>04</span></p>
+          <h3 class="feature__title">Convenient Scheduling</h3>
+          <p class="feature__text">Find an appointment that fits your schedule.</p>
+        </article>
+        <figure class="why__gentle">
+          <div class="why__gentle-photo tinted">
+            <img src="assets/images/gentle-care.webp" alt="A dental mirror examination of a patient’s teeth" width="742" height="538" loading="lazy">
+          </div>
+          <figcaption>Gentle care.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
-    <section class="stub" id="why-choose-us" aria-label="Why Choose Us"></section>
     <section class="stub" id="services" aria-label="Dental Care"></section>
     <section class="stub" id="about" aria-label="About Us"></section>
     <section class="stub" id="team" aria-label="Our Team"></section>

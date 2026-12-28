@@ -97,6 +97,23 @@ button {
   background: rgb(56 56 56 / 50%);
 }
 
+/* Тонування фото з макета: заливка в режимі color */
+.tinted {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tinted::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
 .stub {
   min-height: 100svh;
 }
