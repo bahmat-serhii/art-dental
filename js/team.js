@@ -3,7 +3,7 @@
 (() => {
   const slider = document.querySelector('.team__slider');
   const track = slider.querySelector('.team__track');
-  const slides = [...track.querySelectorAll('.team__slide:not(.doctor--peek)')];
+  const slides = [...track.querySelectorAll('.team__slide')];
   const numbers = [...slider.querySelectorAll('.team__pager button')];
   const progress = slider.querySelector('.team__progress span');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -291,9 +291,11 @@
             </button>
           </li>
 
-          <!-- Четверте фото лише визирає з-за краю на десктопі, окремої позиції в лічильнику не має -->
-          <li class="team__slide doctor doctor--photo doctor--peek" aria-hidden="true">
-            <img class="doctor__photo tinted-img" src="assets/images/doctor-4.webp" alt="" width="518" height="1024" loading="lazy">
+          <li class="team__slide doctor doctor--photo">
+            <img class="doctor__photo doctor__photo--top tinted-img" src="assets/images/doctor-4.webp" alt="A dark-haired dentist in a white coat" width="518" height="1024" loading="lazy">
+            <button class="doctor__more" type="button" data-slide="4" aria-label="Show slide 4">
+              <img src="assets/icons/close.svg" alt="" width="40" height="40">
+            </button>
           </li>
         </ul>
 
@@ -304,6 +306,7 @@
             <button type="button" data-slide="1" aria-label="Slide 1">1</button>
             <button type="button" data-slide="2" aria-label="Slide 2" aria-current="true">2</button>
             <button type="button" data-slide="3" aria-label="Slide 3">3</button>
+            <button type="button" data-slide="4" aria-label="Slide 4">4</button>
           </div>
         </div>
       </div>

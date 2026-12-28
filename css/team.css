@@ -80,9 +80,12 @@
   mix-blend-mode: luminosity;
 }
 
+.doctor__photo--top {
+  object-position: center top;
+}
+
 .doctor__glow,
-.doctor__more,
-.doctor--peek {
+.doctor__more {
   display: none;
 }
 
@@ -202,7 +205,7 @@
 
 .team__progress span {
   display: block;
-  width: 66.7%;
+  width: 50%;
   height: 100%;
   border-radius: inherit;
   background: var(--color-brand);
@@ -316,7 +319,8 @@
   .team__track {
     gap: calc(24 * var(--c));
     margin-top: calc(80 * var(--u));
-    padding: 0 calc(72 * var(--c)) 0 calc(514 * var(--c));
+    /* правий відступ дає й останній картці доїхати до активного місця */
+    padding: 0 calc(100% - (514 + 418) * var(--c)) 0 calc(514 * var(--c));
     scroll-padding-left: calc(514 * var(--c));
   }
 
@@ -448,10 +452,6 @@
 
   .doctor__avatars img + img {
     margin-left: calc(-13 * var(--c));
-  }
-
-  .doctor--peek {
-    display: block;
   }
 
   .team__footer {
