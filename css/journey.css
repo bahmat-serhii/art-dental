@@ -116,7 +116,7 @@
   height: 40px;
   pointer-events: none;
   rotate: 90deg;
-  transition: rotate 0.2s;
+  transition: rotate var(--dur-fast) var(--ease-out);
 }
 
 .journey__item:has([aria-expanded="true"]) .journey__arrow {

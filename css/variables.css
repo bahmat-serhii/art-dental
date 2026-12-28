@@ -24,4 +24,13 @@
   --radius-s: 12px;
   --radius-card: 20px;
   --radius-pill: 60px;
+
+  /* Рух: спільні тривалості та easing для всіх анімацій */
+  --dur-fast: 0.5s; /* hover, перемикачі */
+  --dur-base: 0.7s; /* поява тексту, акордеони, слайди */
+  --dur-slow: 0.9s; /* відкриття фото, лічильники */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+  --stagger: 90ms; /* крок між сусідніми елементами */
+  --shift: 24px;
 }

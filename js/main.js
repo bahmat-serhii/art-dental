@@ -20,21 +20,49 @@ desktop.addEventListener('change', (event) => {
   if (event.matches && menu.open) menu.close();
 });
 
-// Підкреслення в меню показує поточну секцію
-const links = [...menu.querySelectorAll('.menu__list a')];
-const sections = links.map((link) => document.querySelector(link.hash));
+// Після першого екрана header їде разом зі сторінкою компактною плашкою
+const header = document.querySelector('.header');
+
+function stickHeader() {
+  header.classList.toggle('is-stuck', window.scrollY > 120);
+  header.classList.toggle('is-shown', window.scrollY > 320);
+}
+
+// Перехід за якорем ставить заголовок секції одразу під header: верхній відступ
+// секції «ховається» за нього (висоту header враховує scroll-padding-top у CSS)
+const anchors = [...document.querySelectorAll('main > section:not(.hero), .footer')];
+
+function alignAnchors() {
+  anchors.forEach((section) => {
+    const target = section.classList.contains('footer') ? section.firstElementChild : section;
+    section.style.scrollMarginTop = `-${getComputedStyle(target).paddingTop}`;
+  });
+}
+
+document.documentElement.classList.add('has-sticky-header');
+alignAnchors();
+window.addEventListener('resize', alignAnchors);
+
+// Підкреслення в обох меню показує поточну секцію
+const links = [...document.querySelectorAll('.menu__list a, .nav a')];
+const sections = [...menu.querySelectorAll('.menu__list a')].map((link) => document.querySelector(link.hash));
 
 function markCurrent() {
   const line = window.innerHeight / 3;
-  const current = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+  const found = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+  const current = sections[Math.max(found, 0)];
 
-  links.forEach((link, index) => {
-    if (index === Math.max(current, 0)) link.setAttribute('aria-current', 'true');
+  links.forEach((link) => {
+    if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   });
 }
 
-window.addEventListener('scroll', markCurrent, { passive: true });
+window.addEventListener('scroll', () => {
+  stickHeader();
+  markCurrent();
+}, { passive: true });
+stickHeader();
 markCurrent();
 
 // Відео в About Us: вантажиться біля екрана, кнопка ставить на паузу й запускає.

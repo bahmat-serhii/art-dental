@@ -37,10 +37,22 @@
   <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script>
+    // До першого малювання: ховати контент для анімації можна лише коли є JS і рух не вимкнено.
+    // Якщо motion.js не завантажиться, за 3 с усе стане видимим.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(() => {
+        if (!window.motionReady) document.documentElement.classList.remove('motion');
+      }, 3000);
+    }
+  </script>
   <script src="js/main.js" defer></script>
   <script src="js/slider.js" defer></script>
   <script src="js/accordion.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -121,7 +133,7 @@
       <div class="hero__media" aria-hidden="true">
         <picture>
           <source media="(min-width: 600px)" srcset="assets/images/hero-desktop-1188.webp 1188w, assets/images/hero-desktop.webp 2376w" sizes="(min-width: 1100px) 62vw, 100vw" width="2376" height="1932">
-          <img class="hero__photo" src="assets/images/hero-mobile.webp" srcset="assets/images/hero-mobile-750.webp 750w, assets/images/hero-mobile.webp 1125w" sizes="100vw" alt="" width="1125" height="2031" fetchpriority="high">
+          <img class="hero__photo" data-parallax="scroll" src="assets/images/hero-mobile.webp" srcset="assets/images/hero-mobile-750.webp 750w, assets/images/hero-mobile.webp 1125w" sizes="100vw" alt="" width="1125" height="2031" fetchpriority="high">
         </picture>
         <img class="hero__glow hero__glow--tall" src="assets/icons/glow-328.svg" alt="" width="508" height="1146" loading="lazy">
         <img class="hero__glow hero__glow--low" src="assets/icons/glow-330.svg" alt="" width="352" height="559" loading="lazy">
@@ -132,33 +144,33 @@
       <img class="hero__fade hero__fade--desktop" src="assets/icons/fade-bottom-desktop.svg" alt="" width="2101" height="423">
 
       <div class="hero__content">
-        <div class="doctor-card">
+        <div class="doctor-card" data-reveal>
           <div class="doctor-card__photo">
             <img src="assets/images/doctor-olivia.webp" alt="Dr. Olivia Bennett" width="123" height="159">
           </div>
-          <p class="doctor-card__experience"><strong>15+</strong> Years<br><span>of Experience</span></p>
+          <p class="doctor-card__experience"><strong data-count>15+</strong> Years<br><span>of Experience</span></p>
           <p class="doctor-card__name">Dr. Olivia Bennett<br><span>Lead Dentist</span></p>
           <a class="doctor-card__more" href="#team" aria-label="Our Team">
             <img src="assets/icons/arrow.svg" alt="" width="40" height="40">
           </a>
         </div>
 
-        <h1 class="hero__title" id="hero-title">Healthier Smile <br>Starts Here</h1>
-        <p class="hero__text">Exceptional dental care designed around you</p>
-        <button class="button hero__button" type="button" data-modal="ask" aria-haspopup="dialog">Book a Consultation</button>
+        <h1 class="hero__title" data-reveal="lines" id="hero-title">Healthier Smile <br>Starts Here</h1>
+        <p class="hero__text" data-reveal>Exceptional dental care designed around you</p>
+        <button class="button hero__button" data-reveal type="button" data-modal="ask" aria-haspopup="dialog">Book a Consultation</button>
       </div>
 
-      <ul class="socials socials--hero">
+      <ul class="socials socials--hero" data-reveal>
         <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="40" height="40"></a></li>
         <li><a href="https://telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="40" height="40"></a></li>
         <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="40" height="40"></a></li>
       </ul>
 
-      <p class="hero__wordmark" aria-hidden="true"><span>ART</span>’DENTAL</p>
+      <p class="hero__wordmark" data-reveal aria-hidden="true"><span>ART</span>’DENTAL</p>
 
-      <div class="clients-card">
+      <div class="clients-card" data-reveal>
         <img class="clients-card__bg" src="assets/icons/card-clients.svg" alt="" width="258" height="166">
-        <p class="clients-card__number">5,300+</p>
+        <p class="clients-card__number" data-count>5,300+</p>
         <p class="clients-card__label">Happy Clients!</p>
         <div class="clients-card__avatars" aria-hidden="true">
           <img src="assets/images/client-1.webp" alt="" width="56" height="56">
@@ -171,93 +183,93 @@
 
     <section class="why" id="why-choose-us" aria-labelledby="why-title">
       <div class="why__head">
-        <h2 class="why__title" id="why-title">Your Comfort is Our Priority</h2>
-        <p class="why__lead">Modern dentistry, thoughtful care, and exceptional attention to every detail.</p>
+        <h2 class="why__title" data-reveal="lines" id="why-title">Your Comfort is Our Priority</h2>
+        <p class="why__lead" data-reveal>Modern dentistry, thoughtful care, and exceptional attention to every detail.</p>
       </div>
 
       <div class="why__grid">
-        <article class="feature feature--care">
+        <article class="feature feature--care" data-reveal>
           <p class="feature__number" aria-hidden="true"><span>01</span></p>
           <h3 class="feature__title">Patient-First Care</h3>
           <p class="feature__text">Clear communication and attentive care at every step.</p>
         </article>
-        <article class="feature feature--tech">
+        <article class="feature feature--tech" data-reveal>
           <p class="feature__number" aria-hidden="true"><span>02</span></p>
           <h3 class="feature__title">Modern Technology</h3>
           <p class="feature__text">Advanced dental solutions for precise diagnostics and treatment.</p>
         </article>
-        <picture class="why__consult tinted">
+        <picture class="why__consult tinted" data-reveal="photo">
           <source media="(min-width: 600px)" srcset="assets/images/consultation-desktop-754.webp 754w, assets/images/consultation-desktop.webp 1508w" sizes="(min-width: 1100px) 40vw, 100vw" width="1508" height="1120">
-          <img src="assets/images/consultation-mobile.webp" srcset="assets/images/consultation-mobile-700.webp 700w, assets/images/consultation-mobile.webp 1029w" sizes="100vw" alt="A dentist talking with a patient across a desk" width="1029" height="696" loading="lazy">
+          <img data-parallax src="assets/images/consultation-mobile.webp" srcset="assets/images/consultation-mobile-700.webp 700w, assets/images/consultation-mobile.webp 1029w" sizes="100vw" alt="A dentist talking with a patient across a desk" width="1029" height="696" loading="lazy">
         </picture>
-        <article class="feature feature--approach">
+        <article class="feature feature--approach" data-reveal>
           <p class="feature__number" aria-hidden="true"><span>03</span></p>
           <h3 class="feature__title">Personalized Approach</h3>
           <p class="feature__text">We tailor every treatment plan to your needs and goals.</p>
         </article>
-        <article class="feature feature--schedule">
+        <article class="feature feature--schedule" data-reveal>
           <p class="feature__number" aria-hidden="true"><span>04</span></p>
           <h3 class="feature__title">Convenient Scheduling</h3>
           <p class="feature__text">Find an appointment that fits your schedule.</p>
         </article>
         <figure class="why__gentle">
-          <div class="why__gentle-photo tinted">
-            <img src="assets/images/gentle-care.webp" alt="A dental mirror examination of a patient’s teeth" width="742" height="538" loading="lazy">
+          <div class="why__gentle-photo tinted" data-reveal="photo">
+            <img data-parallax src="assets/images/gentle-care.webp" alt="A dental mirror examination of a patient’s teeth" width="742" height="538" loading="lazy">
           </div>
-          <figcaption>Gentle care.</figcaption>
+          <figcaption data-reveal>Gentle care.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="care" id="services" aria-labelledby="care-title">
       <div class="care__head">
-        <h2 class="care__title" id="care-title">Exceptional Care for Every Smile</h2>
-        <p class="care__lead">From preventive care to advanced treatments, we provide personalized dental solutions for a healthy, beautiful smile.</p>
+        <h2 class="care__title" data-reveal="lines" id="care-title">Exceptional Care for Every Smile</h2>
+        <p class="care__lead" data-reveal>From preventive care to advanced treatments, we provide personalized dental solutions for a healthy, beautiful smile.</p>
       </div>
 
       <div class="care__grid">
         <article class="service service--general">
-          <div class="service__media tinted">
-            <img src="assets/images/general-dentistry.webp" srcset="assets/images/general-dentistry-600.webp 600w, assets/images/general-dentistry.webp 998w" sizes="(min-width: 1100px) 26vw, (min-width: 600px) 50vw, 100vw" alt="A smiling patient in a dental chair" width="998" height="1450" loading="lazy">
+          <div class="service__media tinted" data-reveal="photo">
+            <img data-parallax src="assets/images/general-dentistry.webp" srcset="assets/images/general-dentistry-600.webp 600w, assets/images/general-dentistry.webp 998w" sizes="(min-width: 1100px) 26vw, (min-width: 600px) 50vw, 100vw" alt="A smiling patient in a dental chair" width="998" height="1450" loading="lazy">
           </div>
-          <h3 class="service__title">General Dentistry</h3>
-          <p class="service__text">Comprehensive dental care to prevent, diagnose, and treat oral health problems while preserving your natural smile.</p>
+          <h3 class="service__title" data-reveal>General Dentistry</h3>
+          <p class="service__text" data-reveal>Comprehensive dental care to prevent, diagnose, and treat oral health problems while preserving your natural smile.</p>
         </article>
 
         <article class="service service--implants">
-          <picture class="service__media tinted">
+          <picture class="service__media tinted" data-reveal="photo">
             <source media="(min-width: 600px)" srcset="assets/images/implants-desktop.webp" width="998" height="974">
-            <img src="assets/images/implants-mobile.webp" alt="Dental implant parts: crowns, abutments and screws" width="1029" height="1002" loading="lazy">
+            <img data-parallax src="assets/images/implants-mobile.webp" alt="Dental implant parts: crowns, abutments and screws" width="1029" height="1002" loading="lazy">
           </picture>
-          <h3 class="service__title">Dental Implants</h3>
-          <p class="service__text">Restore missing teeth with modern implant solutions designed to bring back comfort, function, and confidence.</p>
+          <h3 class="service__title" data-reveal>Dental Implants</h3>
+          <p class="service__text" data-reveal>Restore missing teeth with modern implant solutions designed to bring back comfort, function, and confidence.</p>
         </article>
 
         <div class="care__intro">
           <article class="service service--veneers">
-            <div class="service__media tinted">
+            <div class="service__media tinted" data-reveal="photo">
               <img src="assets/images/veneers.webp" alt="A row of dental veneers" width="528" height="476" loading="lazy">
             </div>
-            <h3 class="service__label"><span>Dental </span>Veneers</h3>
+            <h3 class="service__label" data-reveal><span>Dental </span>Veneers</h3>
           </article>
-          <p class="care__note">We believe every smile is unique. Our goal is to make your dental experience comfortable, personalized, and truly exceptional.</p>
+          <p class="care__note" data-reveal>We believe every smile is unique. Our goal is to make your dental experience comfortable, personalized, and truly exceptional.</p>
         </div>
 
-        <button class="button care__button" type="button" data-modal="ask" aria-haspopup="dialog">Find Your Treatment</button>
+        <button class="button care__button" data-reveal type="button" data-modal="ask" aria-haspopup="dialog">Find Your Treatment</button>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about__grid">
         <div class="about__head">
-          <h2 class="about__title" id="about-title">Dentistry That Starts With You</h2>
-          <p class="about__lead">At ART’DENTAL, we believe good dental care begins with a conversation. We take the time to listen, understand your concerns, and explain your options clearly.</p>
-          <p class="about__lead">Our approach is thoughtful and personal, with care shaped around your needs, comfort, and long-term oral health.</p>
+          <h2 class="about__title" data-reveal="lines" id="about-title">Dentistry That Starts With You</h2>
+          <p class="about__lead" data-reveal>At ART’DENTAL, we believe good dental care begins with a conversation. We take the time to listen, understand your concerns, and explain your options clearly.</p>
+          <p class="about__lead" data-reveal>Our approach is thoughtful and personal, with care shaped around your needs, comfort, and long-term oral health.</p>
         </div>
 
         <div class="about__media">
-          <div class="about__video tinted">
+          <div class="about__video tinted" data-reveal="photo">
             <!-- адреса відео в data-src: main.js підставляє її, коли секція наближається до екрана -->
-            <video muted loop playsinline preload="none" width="1140" height="660"
+            <video data-parallax muted loop playsinline preload="none" width="1140" height="660"
               poster="assets/images/about-reception-3d-poster.jpg" data-src="assets/images/about-reception-3d.mp4"
               aria-label="ART’DENTAL reception desk and waiting area"></video>
           </div>
@@ -266,19 +278,19 @@
           </button>
         </div>
 
-        <p class="about__intro">Discover a calm, welcoming environment designed to help you feel comfortable from the moment you arrive.</p>
-        <p class="about__caption">A Space Where You Feel Safe</p>
+        <p class="about__intro" data-reveal>Discover a calm, welcoming environment designed to help you feel comfortable from the moment you arrive.</p>
+        <p class="about__caption" data-reveal>A Space Where You Feel Safe</p>
       </div>
     </section>
     <section class="team" id="team" data-slider data-start="2" aria-labelledby="team-title">
       <div class="team__head">
-        <h2 class="team__title" id="team-title">Meet the People Behind Your Smile</h2>
-        <p class="team__lead">Experienced professionals, a thoughtful approach, and care that starts with understanding you.</p>
+        <h2 class="team__title" data-reveal="lines" id="team-title">Meet the People Behind Your Smile</h2>
+        <p class="team__lead" data-reveal>Experienced professionals, a thoughtful approach, and care that starts with understanding you.</p>
       </div>
 
       <div class="team__slider" role="group" aria-roledescription="carousel" aria-label="Our Team">
         <ul class="team__track" tabindex="0" data-track>
-          <li class="team__slide doctor doctor--photo">
+          <li class="team__slide doctor doctor--photo" data-reveal="photo">
             <img class="doctor__photo tinted-img" src="assets/images/doctor-2.webp" srcset="assets/images/doctor-2-500.webp 500w, assets/images/doctor-2.webp 836w" sizes="(min-width: 1100px) 22vw, (min-width: 600px) 440px, 100vw" alt="A dentist with long fair hair in a white coat" width="836" height="1360" loading="lazy">
             <img class="doctor__glow doctor__glow--top" src="assets/icons/glow-480.svg" alt="" width="635" height="491" loading="lazy">
             <img class="doctor__glow doctor__glow--side" src="assets/icons/glow-481.svg" alt="" width="635" height="506" loading="lazy">
@@ -287,7 +299,7 @@
             </button>
           </li>
 
-          <li class="team__slide doctor doctor--featured">
+          <li class="team__slide doctor doctor--featured" data-reveal="photo">
             <picture class="doctor__portrait tinted">
               <source media="(min-width: 1100px)" srcset="assets/images/team-olivia-desktop-500.webp 500w, assets/images/team-olivia-desktop.webp 934w" sizes="25vw" width="934" height="1326">
               <img src="assets/images/team-olivia-mobile.webp" srcset="assets/images/team-olivia-mobile-700.webp 700w, assets/images/team-olivia-mobile.webp 1032w" sizes="(min-width: 600px) 440px, 100vw" alt="Dr. Olivia Bennett" width="1032" height="1350" loading="lazy">
@@ -296,11 +308,11 @@
               <h3>Dr. Olivia Bennett</h3>
               <p>Lead Dentist</p>
             </div>
-            <p class="doctor__stat doctor__stat--experience"><strong>15+</strong> <span>Years of Experience</span></p>
+            <p class="doctor__stat doctor__stat--experience"><strong data-count>15+</strong> <span>Years of Experience</span></p>
             <p class="doctor__about">Dedicated to helping patients feel informed, comfortable, and confident throughout their treatment.</p>
             <button class="button doctor__button" type="button" data-modal="book" aria-haspopup="dialog">Book a Visit</button>
             <div class="doctor__clients">
-              <p class="doctor__stat"><strong>430+</strong> <span>Happy Clients!</span></p>
+              <p class="doctor__stat"><strong data-count>430+</strong> <span>Happy Clients!</span></p>
               <div class="doctor__avatars" aria-hidden="true">
                 <img src="assets/images/team-client-1.webp" alt="" width="56" height="56" loading="lazy">
                 <img src="assets/images/team-client-2.webp" alt="" width="56" height="56" loading="lazy">
@@ -310,14 +322,14 @@
             </div>
           </li>
 
-          <li class="team__slide doctor doctor--photo">
+          <li class="team__slide doctor doctor--photo" data-reveal="photo">
             <img class="doctor__photo tinted-img" src="assets/images/doctor-3.webp" srcset="assets/images/doctor-3-500.webp 500w, assets/images/doctor-3.webp 836w" sizes="(min-width: 1100px) 22vw, (min-width: 600px) 440px, 100vw" alt="A grey-haired dentist in a white coat" width="836" height="1360" loading="lazy">
             <button class="doctor__more" type="button" data-slide="3" aria-label="Show slide 3">
               <img src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
             </button>
           </li>
 
-          <li class="team__slide doctor doctor--photo">
+          <li class="team__slide doctor doctor--photo" data-reveal="photo">
             <img class="doctor__photo tinted-img" src="assets/images/doctor-4.webp" srcset="assets/images/doctor-4-500.webp 500w, assets/images/doctor-4.webp 836w" sizes="(min-width: 1100px) 22vw, (min-width: 600px) 440px, 100vw" alt="A dark-haired dentist in a white coat" width="836" height="1360" loading="lazy">
             <button class="doctor__more" type="button" data-slide="4" aria-label="Show slide 4">
               <img src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
@@ -325,7 +337,7 @@
           </li>
         </ul>
 
-        <div class="team__footer">
+        <div class="team__footer" data-reveal>
           <p class="team__note">We’re here to listen, answer your questions, and help you feel confident about your dental care.</p>
           <div class="pager team__pager" data-pager>
             <span class="pager__progress team__progress" aria-hidden="true" data-progress><span></span></span>
@@ -338,11 +350,11 @@
       </div>
     </section>
     <section class="journey" id="journey" aria-labelledby="journey-title">
-      <h2 class="journey__title" id="journey-title">Your Journey to a Healthier Smile</h2>
+      <h2 class="journey__title" data-reveal="lines" id="journey-title">Your Journey to a Healthier Smile</h2>
       <div class="journey__body">
-        <p class="journey__caption journey__caption--top">Thoughtful Care.</p>
+        <p class="journey__caption journey__caption--top" data-reveal>Thoughtful Care.</p>
         <ol class="journey__list" data-accordion>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>01</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-1" aria-expanded="false" aria-controls="journey-panel-1">Meet Your Dentist</button>
@@ -350,7 +362,7 @@
             <div class="journey__panel" id="journey-panel-1" hidden></div>
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>02</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-2" aria-expanded="false" aria-controls="journey-panel-2">Get Your Personalized Plan</button>
@@ -358,7 +370,7 @@
             <div class="journey__panel" id="journey-panel-2" hidden></div>
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>03</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-3" aria-expanded="true" aria-controls="journey-panel-3">Comprehensive Examination</button>
@@ -368,7 +380,7 @@
             </div>
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>04</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-4" aria-expanded="false" aria-controls="journey-panel-4">Preparation &amp; Treatment</button>
@@ -376,7 +388,7 @@
             <div class="journey__panel" id="journey-panel-4" hidden></div>
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>05</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-5" aria-expanded="false" aria-controls="journey-panel-5"><span class="journey__wide">Move Forward with Confidence</span><span class="journey__narrow">Feel Confident</span></button>
@@ -384,7 +396,7 @@
             <div class="journey__panel" id="journey-panel-5" hidden></div>
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="journey__item">
+          <li class="journey__item" data-reveal>
             <span class="journey__num" aria-hidden="true"><span>06</span></span>
             <h3 class="journey__name">
               <button class="journey__toggle" type="button" id="journey-step-6" aria-expanded="false" aria-controls="journey-panel-6">Enjoy Your New Smile</button>
@@ -393,25 +405,25 @@
             <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
         </ol>
-        <p class="journey__caption journey__caption--bottom">Clear Steps.</p>
+        <p class="journey__caption journey__caption--bottom" data-reveal>Clear Steps.</p>
       </div>
     </section>
     <section class="smiles" id="smile-transformations" aria-labelledby="smiles-title" data-slider data-start="1">
       <div class="smiles__head">
-        <h2 class="smiles__title" id="smiles-title">Every Smile Has a Story</h2>
-        <p class="smiles__lead">Explore smile transformations and discover what personalized dental care can achieve.</p>
+        <h2 class="smiles__title" data-reveal="lines" id="smiles-title">Every Smile Has a Story</h2>
+        <p class="smiles__lead" data-reveal>Explore smile transformations and discover what personalized dental care can achieve.</p>
       </div>
 
       <div class="smiles__body" role="group" aria-roledescription="carousel" aria-label="Smile Transformations">
         <div class="smiles__copy">
-          <p class="smiles__motto">Every smile is unique<span>.</span></p>
-          <p class="smiles__text">Explore selected patient cases to understand the treatment process and the possibilities of personalized dental care.</p>
+          <p class="smiles__motto" data-reveal>Every smile is unique<span>.</span></p>
+          <p class="smiles__text" data-reveal>Explore selected patient cases to understand the treatment process and the possibilities of personalized dental care.</p>
         </div>
 
         <ul class="smiles__track" tabindex="0" data-track>
           <li class="smiles__case">
             <figure>
-              <picture class="smiles__photo tinted">
+              <picture class="smiles__photo tinted" data-reveal="photo">
                 <img src="assets/images/smile-1.webp" srcset="assets/images/smile-1-700.webp 700w, assets/images/smile-1.webp 1242w" sizes="(min-width: 1100px) 33vw, (min-width: 600px) 520px, 65vw" alt="Case 1, before and after: a chipped front tooth restored" width="1242" height="1014" loading="lazy">
               </picture>
               <figcaption><span>Before</span> <span>After</span></figcaption>
@@ -419,7 +431,7 @@
           </li>
           <li class="smiles__case">
             <figure>
-              <picture class="smiles__photo tinted">
+              <picture class="smiles__photo tinted" data-reveal="photo">
                 <img src="assets/images/smile-2.webp" srcset="assets/images/smile-2-700.webp 700w, assets/images/smile-2.webp 1242w" sizes="(min-width: 1100px) 33vw, (min-width: 600px) 520px, 65vw" alt="Case 2, before and after: crooked teeth aligned" width="1242" height="1014" loading="lazy">
               </picture>
               <figcaption><span>Before</span> <span>After</span></figcaption>
@@ -427,7 +439,7 @@
           </li>
         </ul>
 
-        <div class="pager smiles__pager" data-pager>
+        <div class="pager smiles__pager" data-reveal data-pager>
           <span class="pager__progress" aria-hidden="true" data-progress><span></span></span>
           <button type="button" data-slide="1" aria-label="Slide 1" aria-current="true">1</button>
           <button type="button" data-slide="2" aria-label="Slide 2">2</button>
@@ -436,18 +448,18 @@
     </section>
     <section class="reviews" id="testimonials" aria-labelledby="reviews-title" data-slider data-start="1">
       <div class="reviews__head">
-        <h2 class="reviews__title" id="reviews-title">What Our Patients Are Saying</h2>
-        <p class="reviews__lead">Every patient has a different story. Discover what thoughtful dental care means to them.</p>
+        <h2 class="reviews__title" data-reveal="lines" id="reviews-title">What Our Patients Are Saying</h2>
+        <p class="reviews__lead" data-reveal>Every patient has a different story. Discover what thoughtful dental care means to them.</p>
       </div>
 
       <div class="reviews__slider" role="group" aria-roledescription="carousel" aria-label="Testimonials">
         <ul class="reviews__track" tabindex="0" data-track>
           <li class="review review--full">
-            <picture class="review__photo tinted">
+            <picture class="review__photo tinted" data-reveal="photo">
               <source media="(min-width: 1100px)" srcset="assets/images/review-lily-desktop-600.webp 600w, assets/images/review-lily-desktop.webp 1200w" sizes="32vw" width="1200" height="1164">
               <img src="assets/images/review-lily-mobile.webp" srcset="assets/images/review-lily-mobile-700.webp 700w, assets/images/review-lily-mobile.webp 1029w" sizes="(min-width: 600px) 520px, 100vw" alt="Lily J.Adams" width="1029" height="996" loading="lazy">
             </picture>
-            <div class="review__body">
+            <div class="review__body" data-reveal>
               <h3 class="review__name">Lily J.Adams</h3>
               <img class="review__stars" src="assets/icons/stars.svg" alt="5 out of 5 stars" width="101" height="19" loading="lazy">
               <blockquote class="review__quote">
@@ -460,7 +472,7 @@
             </div>
           </li>
 
-          <li class="review review--card">
+          <li class="review review--card" data-reveal>
             <img class="review__avatar" src="assets/images/review-isabella.webp" alt="" width="56" height="56" loading="lazy">
             <h3 class="review__name">Isabella Moore</h3>
             <p class="review__label">Grade</p>
@@ -468,7 +480,7 @@
           </li>
         </ul>
 
-        <div class="pager reviews__pager" data-pager>
+        <div class="pager reviews__pager" data-reveal data-pager>
           <span class="pager__progress" aria-hidden="true" data-progress><span></span></span>
           <button type="button" data-slide="1" aria-label="Slide 1" aria-current="true">1</button>
           <button type="button" data-slide="2" aria-label="Slide 2">2</button>
@@ -477,12 +489,12 @@
     </section>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__head">
-        <h2 class="faq__title" id="faq-title">Frequently Asked Questions</h2>
-        <p class="faq__lead">Take the first step toward better oral health. Our team is here to help you find the right care for your needs.</p>
+        <h2 class="faq__title" data-reveal="lines" id="faq-title">Frequently Asked Questions</h2>
+        <p class="faq__lead" data-reveal>Take the first step toward better oral health. Our team is here to help you find the right care for your needs.</p>
       </div>
 
       <ol class="faq__list" data-accordion>
-          <li class="faq__item">
+          <li class="faq__item" data-reveal>
             <span class="faq__num" aria-hidden="true"><span>01</span></span>
             <h3 class="faq__question">
               <button class="faq__toggle" type="button" id="faq-question-1" aria-expanded="false" aria-controls="faq-panel-1">What should I expect at my first visit?</button>
@@ -490,7 +502,7 @@
             <div class="faq__panel" id="faq-panel-1" hidden></div>
             <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="faq__item">
+          <li class="faq__item" data-reveal>
             <span class="faq__num" aria-hidden="true"><span>02</span></span>
             <h3 class="faq__question">
               <button class="faq__toggle" type="button" id="faq-question-2" aria-expanded="true" aria-controls="faq-panel-2">What if I feel anxious about dental treatment?</button>
@@ -500,7 +512,7 @@
             </div>
             <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="faq__item">
+          <li class="faq__item" data-reveal>
             <span class="faq__num" aria-hidden="true"><span>03</span></span>
             <h3 class="faq__question">
               <button class="faq__toggle" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-panel-3">How much does dental treatment cost?</button>
@@ -508,7 +520,7 @@
             <div class="faq__panel" id="faq-panel-3" hidden></div>
             <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="faq__item">
+          <li class="faq__item" data-reveal>
             <span class="faq__num" aria-hidden="true"><span>04</span></span>
             <h3 class="faq__question">
               <button class="faq__toggle" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-panel-4">How often should I visit the dentist?</button>
@@ -516,7 +528,7 @@
             <div class="faq__panel" id="faq-panel-4" hidden></div>
             <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40" loading="lazy">
           </li>
-          <li class="faq__item">
+          <li class="faq__item" data-reveal>
             <span class="faq__num" aria-hidden="true"><span>05</span></span>
             <h3 class="faq__question">
               <button class="faq__toggle" type="button" id="faq-question-5" aria-expanded="false" aria-controls="faq-panel-5">How can I book an appointment?</button>
@@ -526,7 +538,7 @@
           </li>
       </ol>
 
-      <div class="faq__cta">
+      <div class="faq__cta" data-reveal>
         <p>Have questions about your smile? Let’s start with a conversation.</p>
         <button class="button faq__button" type="button" data-modal="book" aria-haspopup="dialog">Book a Visit</button>
       </div>
@@ -536,22 +548,22 @@
   <footer class="footer" id="contacts">
     <div class="footer__body">
       <div class="footer__head">
-        <h2 class="footer__title">More Than Dentistry <br>A Reason to Smile</h2>
-        <p class="footer__lead">Modern dental care with a personal touch, designed around your health, comfort, and confidence.</p>
+        <h2 class="footer__title" data-reveal="lines">More Than Dentistry <br>A Reason to Smile</h2>
+        <p class="footer__lead" data-reveal>Modern dental care with a personal touch, designed around your health, comfort, and confidence.</p>
       </div>
 
       <div class="footer__info">
-        <address class="footer__contacts">
+        <address class="footer__contacts" data-reveal>
           <p>Contact Us</p>
           <a href="tel:+489453261818">+48 94 5326 1818</a>
           <a href="mailto:hello@artdental.example">hello@artdental.example</a>
         </address>
-        <div class="footer__hours">
+        <div class="footer__hours" data-reveal>
           <p>Opening Hours</p>
           <p>Monday – Friday</p>
           <p>09:00 – 19:00</p>
         </div>
-        <ul class="socials socials--footer">
+        <ul class="socials socials--footer" data-reveal>
           <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp-white.svg" alt="" width="40" height="40" loading="lazy"></a></li>
           <li><a href="https://telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/telegram-white.svg" alt="" width="40" height="40" loading="lazy"></a></li>
           <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram-white.svg" alt="" width="40" height="40" loading="lazy"></a></li>
@@ -559,12 +571,12 @@
       </div>
 
       <!-- SVG, щоб напис завжди займав ширину макета і не переносився -->
-      <svg class="footer__wordmark" viewBox="72 444 1776 222" aria-hidden="true" focusable="false">
+      <svg class="footer__wordmark" data-reveal viewBox="72 444 1776 222" aria-hidden="true" focusable="false">
         <text x="62" y="660" textLength="559.24" lengthAdjust="spacingAndGlyphs">ART</text>
         <text x="645.97" y="660" textLength="1188.84" lengthAdjust="spacingAndGlyphs">’DENTAL</text>
       </svg>
 
-      <nav class="footer__nav" aria-label="Footer">
+      <nav class="footer__nav" data-reveal aria-label="Footer">
         <ul>
           <li><a href="#services">Services</a></li>
           <li><a href="#about">About Us</a></li>
@@ -574,7 +586,7 @@
         </ul>
       </nav>
 
-      <p class="footer__copy"><span>© 2026 ART’DENTAL.</span> <span>All rights reserved.</span></p>
+      <p class="footer__copy" data-reveal><span>© 2026 ART’DENTAL.</span> <span>All rights reserved.</span></p>
     </div>
   </footer>
 

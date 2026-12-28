@@ -65,7 +65,7 @@
   height: 72px;
   translate: -50% -50%;
   border-radius: 50%;
-  transition: opacity 0.2s;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .about__play.is-playing {

@@ -61,7 +61,7 @@
 }
 
 .footer__body a {
-  transition: color 0.2s;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .footer__body a:hover {

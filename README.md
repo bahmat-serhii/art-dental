@@ -17,11 +17,15 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq, footer, modal
-js/      main.js — мобільне меню та відео, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ), modal.js — вікна запису й запитання
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq, footer, modal, motion (анімації)
+js/      main.js — мобільне меню та відео, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ), modal.js — вікна запису й запитання, motion.js — поява при скролі, лічильники, паралакс
 assets/  fonts, icons, images
 favicon.ico
 ```
+
+## Анімації
+
+Тривалості та easing — змінні `--dur-*` і `--ease-*` у `css/variables.css`. Без JavaScript і при `prefers-reduced-motion` весь контент видно одразу. Щоб блок з’являвся при скролі, додайте йому `data-reveal` (`="lines"` для заголовка, `="photo"` для фото).
 
 ## Брейкпоінти
 
