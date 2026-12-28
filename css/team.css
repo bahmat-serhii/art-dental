@@ -72,16 +72,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center top; /* відступ над головою, зрізається лише низ */
 }
 
 /* Режим luminosity на фоні --color-bg дає те саме тонування, що й у макеті */
 .tinted-img {
   mix-blend-mode: luminosity;
-}
-
-.doctor__photo--top {
-  object-position: center top;
 }
 
 .doctor__glow,
@@ -286,14 +282,15 @@
   .team {
     /* --u масштабує композицію, --c — картки (щоб текст лишався читабельним) */
     --u: min(calc(100vw / 1920), 1px);
-    --c: clamp(0.78px, calc(100vw / 1920), 1px);
-    max-width: 1920px;
-    margin: 0 auto;
+    --c: clamp(0.75px, calc(100vw / 1920), 1px);
     padding: calc(172 * var(--u)) 0 calc(69 * var(--u));
   }
 
+  /* Текст і лічильник тримаються в межах 1920, а стрічка карток — на всю ширину екрана */
   .team__head,
   .team__footer {
+    max-width: 1920px;
+    margin-inline: auto;
     padding: 0 calc(72 * var(--u));
   }
 
@@ -317,11 +314,12 @@
 
   /* Активна картка стає на місце широкої картки макета (x = 514) */
   .team__track {
+    --side: max(0px, (100% - 1920px) / 2);
     gap: calc(24 * var(--c));
     margin-top: calc(80 * var(--u));
     /* правий відступ дає й останній картці доїхати до активного місця */
-    padding: 0 calc(100% - (514 + 418) * var(--c)) 0 calc(514 * var(--c));
-    scroll-padding-left: calc(514 * var(--c));
+    padding: 0 calc(100% - var(--side) - (514 + 418) * var(--c)) 0 calc(var(--side) + 514 * var(--c));
+    scroll-padding-left: calc(var(--side) + 514 * var(--c));
   }
 
   .team__slide {
@@ -405,7 +403,7 @@
   .doctor__name p,
   .doctor__about,
   .doctor__stat {
-    font-size: calc(21 * var(--c));
+    font-size: max(16px, calc(21 * var(--c)));
     line-height: 0.905;
   }
 
