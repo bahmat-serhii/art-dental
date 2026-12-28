@@ -240,7 +240,7 @@
   .reviews__track {
     gap: calc(128 * var(--u));
     margin: calc(84 * var(--u)) 0 0 calc(var(--side) + 336 * var(--u));
-    padding: 0 calc(100% - var(--side) - (336 + 339) * var(--u)) 0 0;
+    padding: 0 calc(100% - var(--side) - (336 + 339) * var(--u)) var(--space-2xs) 0; /* зірки на 2px нижче фото */
     scroll-padding-left: 0;
   }
 
