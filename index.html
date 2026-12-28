@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/why.css">
   <link rel="stylesheet" href="css/care.css">
+  <link rel="stylesheet" href="css/about.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -219,8 +220,29 @@
         <button class="button care__button" type="button">Find Your Treatment</button>
       </div>
     </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__grid">
+        <div class="about__head">
+          <h2 class="about__title" id="about-title">Dentistry That Starts With You</h2>
+          <p class="about__lead">At ART’DENTAL, we believe good dental care begins with a conversation. We take the time to listen, understand your concerns, and explain your options clearly.</p>
+          <p class="about__lead">Our approach is thoughtful and personal, with care shaped around your needs, comfort, and long-term oral health.</p>
+        </div>
+
+        <div class="about__media">
+          <picture class="tinted">
+            <source media="(min-width: 600px)" srcset="assets/images/reception-desktop.webp" width="2282" height="1320">
+            <img src="assets/images/reception-mobile.webp" alt="ART’DENTAL reception desk and waiting area" width="1029" height="1065" loading="lazy">
+          </picture>
+          <button class="about__play" type="button" aria-label="Play video">
+            <img src="assets/icons/play.svg" alt="" width="72" height="72">
+          </button>
+        </div>
+
+        <p class="about__intro">Discover a calm, welcoming environment designed to help you feel comfortable from the moment you arrive.</p>
+        <p class="about__caption">A Space Where You Feel Safe</p>
+      </div>
+    </section>
     <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
-    <section class="stub" id="about" aria-label="About Us"></section>
     <section class="stub" id="team" aria-label="Our Team"></section>
     <section class="stub" id="journey" aria-label="Your Dental Journey"></section>
     <section class="stub" id="smile-transformations" aria-label="Smile Transformations"></section>

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 41019">
+<circle id="Ellipse 479" cx="36" cy="36" r="35.5" fill="#D7DCE4" stroke="#0093F4"/>
+<g id="Polygon 1">
+<use xlink:href="#stroke0_0_4" fill="white"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M30 29.0718V42.9282C30 44.4678 31.6667 45.4301 33 44.6603L45 37.7321C46.3333 36.9623 46.3333 35.0377 45 34.2679L33 27.3397C31.6667 26.5699 30 27.5322 30 29.0718Z" stroke-width="2" stroke="#0093F4" mask="url(#stroke1_0_4)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_4" d="M45 34.2679C46.3333 35.0377 46.3333 36.9623 45 37.7321L33 44.6603C31.6667 45.4301 30 44.4678 30 42.9282V29.0718C30 27.5322 31.6667 26.5699 33 27.3397L45 34.2679Z"/>
+</defs>
+</svg>
