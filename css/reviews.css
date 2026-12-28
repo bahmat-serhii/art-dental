@@ -148,7 +148,13 @@
 }
 
 .reviews__pager {
-  margin-top: var(--space-l);
+  margin-top: 28px;
+}
+
+@media (max-width: 599.98px) {
+  .reviews__pager .pager__progress {
+    width: 76px;
+  }
 }
 
 @media (min-width: 600px) {
@@ -345,7 +351,7 @@
 
   .reviews__pager .pager__progress {
     width: calc(273 * var(--u));
-    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+    margin: calc(12 * var(--u)) calc(17 * var(--u)) 0 0;
   }
 
   .reviews__pager button {

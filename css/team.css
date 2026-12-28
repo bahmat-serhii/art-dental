@@ -435,7 +435,7 @@
 
   .team__progress {
     width: calc(295 * var(--u));
-    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+    margin: calc(12 * var(--u)) calc(17 * var(--u)) 0 0;
   }
 
   .team__pager button {

@@ -37,19 +37,46 @@ function markCurrent() {
 window.addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
 
-// Відео в About Us: при prefers-reduced-motion лишається тільки обкладинка
+// Відео в About Us: вантажиться біля екрана, кнопка ставить на паузу й запускає.
+// При prefers-reduced-motion саме не запускається — тільки по кнопці.
 const video = document.querySelector('.about__video video');
+const playButton = document.querySelector('.about__play');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let near = false;
+let wanted = !reducedMotion.matches;
 
-function updateVideo() {
-  if (reducedMotion.matches) {
-    video.removeAttribute('src');
-    video.load(); // повертає обкладинку
-  } else {
-    video.src = video.dataset.src;
-    video.play().catch(() => {}); // браузер може заборонити автозапуск
-  }
+function updateButton() {
+  const playing = !video.paused;
+  playButton.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  playButton.classList.toggle('is-playing', playing);
+  playButton.querySelector('img').src = `assets/icons/${playing ? 'pause' : 'play'}.svg`;
 }
 
-reducedMotion.addEventListener('change', updateVideo);
-updateVideo();
+function updateVideo() {
+  if (!wanted) {
+    video.pause();
+    return;
+  }
+  if (!video.getAttribute('src')) video.src = video.dataset.src;
+  video.play().catch(() => {}); // браузер може заборонити автозапуск
+}
+
+playButton.hidden = false;
+playButton.addEventListener('click', () => {
+  wanted = video.paused;
+  updateVideo();
+});
+video.addEventListener('play', updateButton);
+video.addEventListener('pause', updateButton);
+
+reducedMotion.addEventListener('change', () => {
+  wanted = !reducedMotion.matches;
+  if (near || !wanted) updateVideo();
+});
+
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  near = true;
+  observer.disconnect();
+  updateVideo();
+}, { rootMargin: '200px' }).observe(video);

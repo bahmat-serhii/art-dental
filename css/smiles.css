@@ -125,6 +125,44 @@
   margin-top: var(--space-l);
 }
 
+/* ---------- Телефон: обидва випадки сходинкою, як у макеті 375 ---------- */
+
+@media (max-width: 599.98px) {
+  .smiles__body {
+    position: relative;
+    margin-top: 55px;
+  }
+
+  .smiles__motto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    max-width: 125px; /* два рядки */
+  }
+
+  .smiles__track {
+    flex-direction: column;
+    gap: var(--space-xl);
+    margin-top: 0;
+    overflow: visible;
+  }
+
+  .smiles__case {
+    flex: none;
+    width: 50.15%; /* 172 з 343 */
+  }
+
+  .smiles__case + .smiles__case {
+    align-self: flex-end;
+    width: 62.4%; /* 214 з 343 */
+  }
+
+  /* гортати нічого: обидва випадки вже на екрані */
+  .smiles__pager {
+    display: none;
+  }
+}
+
 /* ---------- Планшет і десктоп: підписи на самому фото ---------- */
 
 @media (min-width: 600px) {
@@ -287,7 +325,7 @@
 
   .smiles__pager .pager__progress {
     width: calc(240 * var(--u));
-    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+    margin: calc(12 * var(--u)) calc(17 * var(--u)) 0 0;
   }
 
   .smiles__pager button {

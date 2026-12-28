@@ -56,5 +56,9 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
   }, { passive: true });
 
   // Спрацьовує і на старті, і при зміні ширини вікна
-  new ResizeObserver(() => go(current, true)).observe(track);
+  new ResizeObserver(() => {
+    // Коли гортати нічого (усі слайди видно), стрічка не потрібна в порядку Tab
+    track.tabIndex = track.scrollWidth > track.clientWidth + 1 ? 0 : -1;
+    go(current, true);
+  }).observe(track);
 });
