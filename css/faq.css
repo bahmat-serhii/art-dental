@@ -1,0 +1,454 @@
+/* ---------- Мобільна версія (макет 375×1087) ---------- */
+
+.faq {
+  padding: 64px 0;
+  background: var(--color-white);
+}
+
+.faq__head,
+.faq__cta {
+  padding: 0 var(--space-m);
+}
+
+.faq__title {
+  max-width: 347px;
+  margin: 0 0 0 -4px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.faq__lead {
+  max-width: 290px;
+  margin: var(--space-s) 0 0 -1px;
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.faq__list {
+  margin: 39px 0 0;
+  padding: 0 var(--space-m);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  list-style: none;
+}
+
+/* Рядок: цифра, під нею питання й відповідь; стрілка праворуч */
+.faq__item {
+  position: relative;
+  padding: 59px 0 10px;
+}
+
+.faq__item + .faq__item {
+  border-top: 1px solid var(--color-white);
+  padding-top: 58px;
+}
+
+.faq__item:last-child {
+  padding-bottom: 14px;
+}
+
+/* Цифри в макеті навмисно обрізані знизу */
+.faq__num {
+  position: absolute;
+  top: 16px;
+  left: -3px;
+  height: 35px;
+  overflow: hidden;
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 43px;
+  letter-spacing: -0.08em;
+}
+
+.faq__item + .faq__item .faq__num {
+  top: 15px;
+}
+
+.faq__num span {
+  display: block;
+  margin-top: 5px;
+}
+
+.faq__item:nth-child(1) .faq__num {
+  left: -4px;
+  font-size: 72px;
+  line-height: 49px;
+}
+
+.faq__item:nth-child(1) .faq__num span {
+  margin-top: 6px;
+}
+
+.faq__item:nth-child(2) .faq__num {
+  font-size: 63px;
+}
+
+.faq__item:has([aria-expanded="true"]) .faq__num {
+  color: var(--color-text);
+}
+
+.faq__question {
+  margin: 0 0 0 -1px;
+  color: var(--color-dark);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 21px;
+  letter-spacing: -0.05em;
+}
+
+/* Переноси рядків як у макеті */
+.faq__item:nth-child(1) .faq__question { max-width: 265px; }
+.faq__item:nth-child(2) .faq__question { max-width: 297px; }
+.faq__item:nth-child(3) .faq__question { max-width: 287px; }
+.faq__item:nth-child(4) .faq__question { max-width: 220px; }
+.faq__item:nth-child(5) .faq__question { max-width: 183px; }
+
+.faq__toggle {
+  text-align: left;
+  letter-spacing: inherit;
+}
+
+/* Натискається весь рядок */
+.faq__toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.faq__toggle:focus-visible {
+  outline: none;
+}
+
+.faq__toggle:focus-visible::after {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+
+.faq__panel p {
+  max-width: 290px;
+  margin: 6px 0 -2px -1px;
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.faq__arrow {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  rotate: 90deg;
+  transition: rotate 0.2s;
+}
+
+.faq__item + .faq__item .faq__arrow {
+  top: 55px;
+}
+
+/* Коли відповідь є, стрілка стоїть біля неї, як у макеті */
+.faq__item:has([aria-expanded="true"]) .faq__arrow {
+  rotate: -90deg;
+}
+
+.faq__item:has(.faq__panel p):has([aria-expanded="true"]) .faq__arrow {
+  top: auto;
+  bottom: 14px;
+}
+
+/* Відповідь не повинна заходити під стрілку */
+.faq__item:has(.faq__panel p) .faq__panel {
+  padding-right: 44px;
+}
+
+.faq__cta {
+  margin-top: 56px;
+}
+
+.faq__cta p {
+  margin-left: -1px;
+  max-width: 290px;
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.faq__button {
+  width: 100%;
+  margin-top: var(--space-l);
+}
+
+/* ---------- Планшет і десктоп: цифра ліворуч від питання ---------- */
+
+@media (min-width: 600px) {
+  .faq__list {
+    border-radius: var(--radius-card);
+    padding: 0 var(--space-l);
+  }
+
+  .faq__item,
+  .faq__item + .faq__item,
+  .faq__item:last-child {
+    padding: 32px 64px 32px 140px;
+  }
+
+  .faq__num,
+  .faq__item + .faq__item .faq__num,
+  .faq__item:nth-child(n) .faq__num {
+    top: 20px;
+    left: 0;
+    height: 53px;
+    font-size: 91px;
+    line-height: 62px;
+  }
+
+  .faq__num span,
+  .faq__item:nth-child(n) .faq__num span {
+    margin-top: 8px;
+  }
+
+  .faq__question,
+  .faq__item:nth-child(n) .faq__question {
+    max-width: none;
+    margin-left: 0;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 30px;
+  }
+
+  .faq__panel p {
+    max-width: 550px;
+    margin: var(--space-xs) 0 0;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .faq__item:has(.faq__panel p) .faq__panel {
+    padding-right: 0;
+  }
+
+  .faq__arrow,
+  .faq__item + .faq__item .faq__arrow,
+  .faq__item:has(.faq__panel p):has([aria-expanded="true"]) .faq__arrow {
+    top: 33px;
+    bottom: auto;
+  }
+
+  .faq__arrow {
+    rotate: -90deg;
+  }
+
+  .faq__item:has([aria-expanded="true"]) .faq__arrow,
+  .faq__item:has(.faq__panel p):has([aria-expanded="true"]) .faq__arrow {
+    rotate: 90deg;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .faq {
+    padding: 96px var(--space-xl);
+  }
+
+  .faq__head,
+  .faq__cta {
+    padding: 0;
+  }
+
+  .faq__title {
+    max-width: 520px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .faq__lead {
+    max-width: 415px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .faq__cta p {
+    max-width: 415px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .faq__button {
+    width: 263px;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1081) ---------- */
+
+@media (min-width: 1100px) {
+  .faq {
+    --u: min(calc(100vw / 1920), 1px);
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: calc(172 * var(--u)) 0;
+  }
+
+  .faq__head,
+  .faq__cta {
+    padding: 0;
+  }
+
+  .faq__title {
+    max-width: none;
+    margin: 0 0 0 calc(819 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(97 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .faq__lead,
+  .faq__cta {
+    position: absolute;
+    margin: 0;
+  }
+
+  .faq__lead {
+    top: calc(348 * var(--u));
+    left: calc(72 * var(--u));
+    max-width: 19.8em;
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .faq__cta {
+    top: calc(513 * var(--u));
+    left: calc(70 * var(--u));
+  }
+
+  .faq__cta p {
+    max-width: 14.7em;
+    margin: 0;
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .faq__button {
+    width: max(200px, calc(263 * var(--u)));
+    min-height: max(48px, calc(63 * var(--u)));
+    margin: calc(15 * var(--u)) 0 0 calc(2 * var(--u));
+    font-size: max(16px, calc(20 * var(--u)));
+  }
+
+  .faq__list {
+    width: calc(933 * var(--u));
+    margin: calc(80 * var(--u)) 0 0 calc(768 * var(--u));
+    padding: 0;
+    border-radius: calc(20 * var(--u));
+  }
+
+  /* Відступи рядків різні, як у макеті */
+  .faq__item,
+  .faq__item + .faq__item,
+  .faq__item:last-child {
+    padding: calc(37 * var(--u)) calc(100 * var(--u)) calc(32 * var(--u)) calc(192 * var(--u));
+    border-top: 0;
+  }
+
+  .faq__item:nth-child(1) {
+    padding-top: calc(46 * var(--u));
+  }
+
+  .faq__item:nth-child(3) {
+    padding-top: calc(32 * var(--u));
+  }
+
+  .faq__item:last-child {
+    padding-bottom: calc(47 * var(--u));
+  }
+
+  .faq__item + .faq__item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: calc(31 * var(--u));
+    left: calc(192 * var(--u));
+    height: 1px;
+    background: var(--color-white);
+  }
+
+  .faq__num,
+  .faq__item + .faq__item .faq__num,
+  .faq__item:nth-child(n) .faq__num {
+    top: calc(21 * var(--u));
+    left: calc(54 * var(--u));
+    height: calc(53 * var(--u));
+    font-size: calc(91.5 * var(--u));
+    line-height: calc(62 * var(--u));
+  }
+
+  .faq__item:nth-child(n + 4) .faq__num {
+    top: calc(25 * var(--u));
+  }
+
+  .faq__num span,
+  .faq__item:nth-child(n) .faq__num span {
+    margin-top: calc(8 * var(--u));
+  }
+
+  .faq__item:nth-child(1) .faq__num {
+    top: calc(29 * var(--u));
+    left: calc(53 * var(--u));
+    height: calc(63 * var(--u));
+    font-size: calc(110 * var(--u));
+    line-height: calc(75 * var(--u));
+  }
+
+  .faq__item:nth-child(1) .faq__num span {
+    margin-top: calc(9 * var(--u));
+  }
+
+  .faq__item:nth-child(2) .faq__num {
+    top: calc(24 * var(--u));
+    height: calc(56 * var(--u));
+    font-size: calc(96.6 * var(--u));
+    line-height: calc(66 * var(--u));
+  }
+
+  .faq__question,
+  .faq__item:nth-child(n) .faq__question {
+    font-size: max(18px, calc(28 * var(--u)));
+    line-height: 1.07;
+  }
+
+  .faq__panel p {
+    max-width: max(360px, calc(550 * var(--u)));
+    margin-top: calc(8 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .faq__arrow,
+  .faq__item + .faq__item .faq__arrow,
+  .faq__item:has(.faq__panel p):has([aria-expanded="true"]) .faq__arrow {
+    top: calc(38 * var(--u));
+    right: calc(30 * var(--u));
+    width: max(32px, calc(40 * var(--u)));
+    height: max(32px, calc(40 * var(--u)));
+  }
+
+  .faq__item:nth-child(1) .faq__arrow {
+    top: calc(52 * var(--u));
+  }
+
+  .faq__item:nth-child(2) .faq__arrow,
+  .faq__item:nth-child(2):has(.faq__panel p):has([aria-expanded="true"]) .faq__arrow {
+    top: calc(40 * var(--u));
+  }
+
+  .faq__item:nth-child(3) .faq__arrow {
+    top: calc(34 * var(--u));
+  }
+}

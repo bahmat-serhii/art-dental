@@ -1,8 +1,7 @@
-// Акордеон кроків: відкритий щонайбільше один.
+// Акордеон (кроки Dental Journey та FAQ): відкритий щонайбільше один пункт.
 // Enter і пробіл працюють самі (це кнопки), тут додано стрілки, Home та End.
-(() => {
-  const list = document.querySelector('.journey__list');
-  const toggles = [...list.querySelectorAll('.journey__toggle')];
+document.querySelectorAll('[data-accordion]').forEach((list) => {
+  const toggles = [...list.querySelectorAll('button[aria-expanded]')];
 
   const set = (toggle, open) => {
     toggle.setAttribute('aria-expanded', String(open));
@@ -10,7 +9,7 @@
   };
 
   list.addEventListener('click', (event) => {
-    const toggle = event.target.closest('.journey__toggle');
+    const toggle = event.target.closest('button[aria-expanded]');
     if (!toggle) return;
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggles.forEach((other) => set(other, open && other === toggle));
@@ -29,4 +28,4 @@
     event.preventDefault();
     toggles[(next + toggles.length) % toggles.length].focus();
   });
-})();
+});

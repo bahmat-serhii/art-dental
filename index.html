@@ -18,9 +18,10 @@
   <link rel="stylesheet" href="css/journey.css">
   <link rel="stylesheet" href="css/smiles.css">
   <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/faq.css">
   <script src="js/main.js" defer></script>
   <script src="js/slider.js" defer></script>
-  <script src="js/journey.js" defer></script>
+  <script src="js/accordion.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -320,7 +321,7 @@
       <h2 class="journey__title" id="journey-title">Your Journey to a Healthier Smile</h2>
       <div class="journey__body">
         <p class="journey__caption journey__caption--top">Thoughtful Care.</p>
-        <ol class="journey__list">
+        <ol class="journey__list" data-accordion>
           <li class="journey__item">
             <span class="journey__num" aria-hidden="true"><span>01</span></span>
             <h3 class="journey__name">
@@ -454,7 +455,62 @@
         </div>
       </div>
     </section>
-    <section class="stub" id="faq" aria-label="FAQ"></section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__head">
+        <h2 class="faq__title" id="faq-title">Frequently Asked Questions</h2>
+        <p class="faq__lead">Take the first step toward better oral health. Our team is here to help you find the right care for your needs.</p>
+      </div>
+
+      <ol class="faq__list" data-accordion>
+          <li class="faq__item">
+            <span class="faq__num" aria-hidden="true"><span>01</span></span>
+            <h3 class="faq__question">
+              <button class="faq__toggle" type="button" id="faq-question-1" aria-expanded="false" aria-controls="faq-panel-1">What should I expect at my first visit?</button>
+            </h3>
+            <div class="faq__panel" id="faq-panel-1" hidden></div>
+            <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="faq__item">
+            <span class="faq__num" aria-hidden="true"><span>02</span></span>
+            <h3 class="faq__question">
+              <button class="faq__toggle" type="button" id="faq-question-2" aria-expanded="true" aria-controls="faq-panel-2">What if I feel anxious about dental treatment?</button>
+            </h3>
+            <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-question-2">
+              <p>Let us know how you feel. We’ll take the time to explain each step and discuss ways to make your visit more comfortable.</p>
+            </div>
+            <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="faq__item">
+            <span class="faq__num" aria-hidden="true"><span>03</span></span>
+            <h3 class="faq__question">
+              <button class="faq__toggle" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-panel-3">How much does dental treatment cost?</button>
+            </h3>
+            <div class="faq__panel" id="faq-panel-3" hidden></div>
+            <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="faq__item">
+            <span class="faq__num" aria-hidden="true"><span>04</span></span>
+            <h3 class="faq__question">
+              <button class="faq__toggle" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-panel-4">How often should I visit the dentist?</button>
+            </h3>
+            <div class="faq__panel" id="faq-panel-4" hidden></div>
+            <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="faq__item">
+            <span class="faq__num" aria-hidden="true"><span>05</span></span>
+            <h3 class="faq__question">
+              <button class="faq__toggle" type="button" id="faq-question-5" aria-expanded="false" aria-controls="faq-panel-5">How can I book an appointment?</button>
+            </h3>
+            <div class="faq__panel" id="faq-panel-5" hidden></div>
+            <img class="faq__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+      </ol>
+
+      <div class="faq__cta">
+        <p>Have questions about your smile? Let’s start with a conversation.</p>
+        <button class="button faq__button" type="button">Book a Visit</button>
+      </div>
+    </section>
   </main>
 
   <footer class="stub" id="contacts" aria-label="Contacts"></footer>

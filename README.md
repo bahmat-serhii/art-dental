@@ -16,8 +16,8 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews
-js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), journey.js — акордеон кроків
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews, faq
+js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), accordion.js — акордеони (кроки, FAQ)
 assets/  fonts, icons, images
 ```
 
@@ -39,7 +39,7 @@ assets/  fonts, icons, images
 - [x] Your Dental Journey
 - [x] Smile Transformations
 - [x] Testimonials
-- [ ] FAQ
+- [x] FAQ
 - [ ] Footer
 - [ ] Модальні вікна
 
@@ -48,6 +48,7 @@ assets/  fonts, icons, images
 ## Що треба замінити перед публікацією
 
 - посилання на WhatsApp, Telegram, Instagram (зараз `#`);
+- відповіді FAQ на питання 01, 03, 04, 05 (у макеті їх немає, панелі порожні);
 - телефон та email із макета (`hello@artdental.example` — приклад);
 - у макеті описка «Monday – Fri:day», на сайті виправлено на «Monday – Friday».
 
