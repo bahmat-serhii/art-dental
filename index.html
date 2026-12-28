@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="css/care.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/journey.css">
   <script src="js/main.js" defer></script>
   <script src="js/team.js" defer></script>
+  <script src="js/journey.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -312,7 +314,65 @@
       </div>
     </section>
     <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
-    <section class="stub" id="journey" aria-label="Your Dental Journey"></section>
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <h2 class="journey__title" id="journey-title">Your Journey to a Healthier Smile</h2>
+      <div class="journey__body">
+        <p class="journey__caption journey__caption--top">Thoughtful Care.</p>
+        <ol class="journey__list">
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>01</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-1" aria-expanded="false" aria-controls="journey-panel-1">Meet Your Dentist</button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-1" hidden></div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>02</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-2" aria-expanded="false" aria-controls="journey-panel-2">Get Your Personalized Plan</button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-2" hidden></div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>03</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-3" aria-expanded="true" aria-controls="journey-panel-3">Comprehensive Examination</button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-3" role="region" aria-labelledby="journey-step-3">
+              <p>From your first conversation with us, we help you understand your options and what comes next.</p>
+            </div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>04</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-4" aria-expanded="false" aria-controls="journey-panel-4">Preparation &amp; Treatment</button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-4" hidden></div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>05</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-5" aria-expanded="false" aria-controls="journey-panel-5"><span class="journey__wide">Move Forward with Confidence</span><span class="journey__narrow">Feel Confident</span></button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-5" hidden></div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+          <li class="journey__item">
+            <span class="journey__num" aria-hidden="true"><span>06</span></span>
+            <h3 class="journey__name">
+              <button class="journey__toggle" type="button" id="journey-step-6" aria-expanded="false" aria-controls="journey-panel-6">Enjoy Your New Smile</button>
+            </h3>
+            <div class="journey__panel" id="journey-panel-6" hidden></div>
+            <img class="journey__arrow" src="assets/icons/close.svg" alt="" width="40" height="40">
+          </li>
+        </ol>
+        <p class="journey__caption journey__caption--bottom">Clear Steps.</p>
+      </div>
+    </section>
     <section class="stub" id="smile-transformations" aria-label="Smile Transformations"></section>
     <section class="stub" id="testimonials" aria-label="Testimonials"></section>
     <section class="stub" id="faq" aria-label="FAQ"></section>
