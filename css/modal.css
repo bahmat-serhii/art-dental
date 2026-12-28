@@ -397,12 +397,12 @@ select.field__control {
 
   .modal__head {
     height: 150px;
-    padding-top: 3px;
+    padding-top: 8px;
   }
 
   .modal[data-mode="ask"] .modal__head {
     height: 199px;
-    padding-top: 35px;
+    padding-top: 40px;
   }
 
   .modal__title {
@@ -418,13 +418,13 @@ select.field__control {
   }
 
   .modal__lead {
-    margin: -2px 0 0 -7px;
+    margin: -7px 0 0 -7px;
     font-size: 21px;
     line-height: 19px;
   }
 
   .modal[data-mode="ask"] .modal__lead {
-    margin: 20px 0 0;
+    margin: 15px 0 0;
     font-size: 18px;
     line-height: 23px;
   }
