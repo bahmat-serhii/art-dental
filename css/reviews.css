@@ -1,0 +1,354 @@
+/* ---------- Мобільна версія (макет 375×868) ---------- */
+
+.reviews {
+  padding: 64px 0;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.reviews__head,
+.reviews__pager {
+  padding: 0 var(--space-m);
+}
+
+.reviews__title {
+  max-width: 350px;
+  margin: 0 0 0 -2px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.reviews__lead {
+  max-width: 265px;
+  margin-top: var(--space-s);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.reviews__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  margin: 55px 0 0;
+  padding: 0 var(--space-m) var(--space-2xs);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--space-m);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.reviews__track::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews__track:focus-visible {
+  outline-offset: -2px;
+}
+
+.review {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.review__photo {
+  aspect-ratio: 343 / 332;
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+}
+
+.review__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ім'я та зірки в один рядок, цитата нижче */
+.review__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-s);
+}
+
+.review__name {
+  margin: 0;
+  color: var(--color-dark);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 21px;
+  letter-spacing: -0.05em;
+}
+
+.review__body .review__name {
+  padding-left: 2px;
+}
+
+.review__quote {
+  flex: 0 0 100%;
+  margin: 28px 0 0;
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+/* SVG тягнеться за атрибутами, тому висоту рахуємо з ширини */
+.review__stars,
+.review__stars-large {
+  height: auto;
+}
+
+.review__grade,
+.reviews__wide {
+  display: none;
+}
+
+/* Картка наступного відгуку: лише те, що є в макеті */
+.review--card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 236px;
+  padding: var(--space-m) 15px;
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+}
+
+.review__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.review--card .review__name {
+  margin-top: var(--space-s);
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.review__label {
+  margin-top: auto;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.06em;
+}
+
+.review--card .review__stars {
+  margin-top: var(--space-2xs);
+}
+
+.reviews__pager {
+  margin-top: var(--space-l);
+}
+
+@media (min-width: 600px) {
+  .reviews__wide {
+    display: inline;
+  }
+
+  .reviews__narrow {
+    display: none;
+  }
+
+  .review__photo,
+  .review--card {
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ---------- Планшет (окремого макета немає) ---------- */
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .reviews {
+    padding: 96px 0 64px;
+  }
+
+  .reviews__head,
+  .reviews__pager {
+    padding: 0 var(--space-xl);
+  }
+
+  .reviews__title {
+    max-width: 560px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .reviews__lead {
+    max-width: 443px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .reviews__track {
+    padding: 0 max(var(--space-xl), 50% - 260px) var(--space-2xs);
+    scroll-padding-left: max(var(--space-xl), 50% - 260px);
+  }
+
+  .review__quote {
+    font-size: 21px;
+    line-height: 19px;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1053) ---------- */
+
+@media (min-width: 1100px) {
+  .reviews {
+    --u: min(calc(100vw / 1920), 1px);
+    padding: calc(172 * var(--u)) 0 calc(72 * var(--u));
+  }
+
+  .reviews__head {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding: 0 calc(72 * var(--u));
+  }
+
+  .reviews__title {
+    max-width: none;
+    margin: 0 0 0 calc(754 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(97 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .reviews__lead {
+    max-width: max(320px, calc(400 * var(--u)));
+    margin: calc(8 * var(--u)) 0 0 calc(753 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .reviews__slider {
+    --side: max(0px, (100% - 1920px) / 2);
+    position: relative;
+  }
+
+  /* Активний відгук стоїть на x = 336; картка наступного — на x = 1509 */
+  .reviews__track {
+    gap: calc(128 * var(--u));
+    margin: calc(84 * var(--u)) 0 0 calc(var(--side) + 336 * var(--u));
+    padding: 0 calc(100% - var(--side) - (336 + 339) * var(--u)) 0 0;
+    scroll-padding-left: 0;
+  }
+
+  .review--full {
+    display: flex;
+    flex: 0 0 calc(1045 * var(--u));
+    gap: calc(24 * var(--u));
+    height: calc(582 * var(--u));
+  }
+
+  .review__photo {
+    flex: 0 0 calc(600 * var(--u));
+    aspect-ratio: auto;
+    height: 100%;
+    border-radius: calc(20 * var(--u));
+  }
+
+  .review__body {
+    flex: 0 0 calc(421 * var(--u));
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    margin: calc(-4 * var(--u)) 0 calc(-2 * var(--u));
+  }
+
+  .review__body .review__name {
+    margin-left: calc(-2 * var(--u));
+    padding: 0;
+    font-weight: 500;
+    font-size: max(18px, calc(28 * var(--u)));
+    line-height: 1.07;
+  }
+
+  .review__body .review__stars {
+    display: none;
+  }
+
+  .review__quote {
+    flex: none;
+    margin-top: calc(8 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .review__grade {
+    display: block;
+    margin-top: auto;
+    padding-top: calc(31 * var(--u));
+    border-top: 1px solid var(--color-bg);
+  }
+
+  .review__grade p {
+    margin-left: calc(-1 * var(--u));
+    color: var(--color-dark);
+    font-weight: 500;
+    font-size: max(18px, calc(28 * var(--u)));
+    line-height: 1.07;
+    letter-spacing: -0.05em;
+  }
+
+  .review__stars-large {
+    width: calc(115 * var(--u));
+    margin-top: calc(8 * var(--u));
+  }
+
+  .review--card {
+    flex: 0 0 calc(339 * var(--u));
+    height: calc(236 * var(--u));
+    min-height: 0;
+    padding: calc(16 * var(--u)) calc(15 * var(--u));
+    border-radius: calc(20 * var(--u));
+  }
+
+  .review__avatar {
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+  }
+
+  .review--card .review__name,
+  .review__label {
+    font-size: max(14px, calc(17 * var(--u)));
+    line-height: 1.29;
+  }
+
+  .review--card .review__name {
+    margin-top: calc(8 * var(--u));
+  }
+
+  .review--card .review__stars {
+    width: calc(101 * var(--u));
+    margin: calc(4 * var(--u)) 0 0 calc(1 * var(--u));
+  }
+
+  .reviews__pager {
+    position: absolute;
+    bottom: calc(-6 * var(--u));
+    right: max(0px, calc((100% - 1920px) / 2));
+    margin: 0;
+    padding: 0 calc(72 * var(--u)) 0 0;
+  }
+
+  .reviews__pager .pager__progress {
+    width: calc(273 * var(--u));
+    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+  }
+
+  .reviews__pager button {
+    font-size: max(20px, calc(28 * var(--u)));
+  }
+}

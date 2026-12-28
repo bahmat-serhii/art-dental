@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/team.css">
   <link rel="stylesheet" href="css/journey.css">
   <link rel="stylesheet" href="css/smiles.css">
+  <link rel="stylesheet" href="css/reviews.css">
   <script src="js/main.js" defer></script>
   <script src="js/slider.js" defer></script>
   <script src="js/journey.js" defer></script>
@@ -412,7 +413,47 @@
         </div>
       </div>
     </section>
-    <section class="stub" id="testimonials" aria-label="Testimonials"></section>
+    <section class="reviews" id="testimonials" aria-labelledby="reviews-title" data-slider data-start="1">
+      <div class="reviews__head">
+        <h2 class="reviews__title" id="reviews-title">What Our Patients Are Saying</h2>
+        <p class="reviews__lead">Every patient has a different story. Discover what thoughtful dental care means to them.</p>
+      </div>
+
+      <div class="reviews__slider" role="group" aria-roledescription="carousel" aria-label="Testimonials">
+        <ul class="reviews__track" tabindex="0" data-track>
+          <li class="review review--full">
+            <picture class="review__photo tinted">
+              <source media="(min-width: 1100px)" srcset="assets/images/review-lily-desktop.webp" width="1200" height="1164">
+              <img src="assets/images/review-lily-mobile.webp" alt="Lily J.Adams" width="1029" height="996" loading="lazy">
+            </picture>
+            <div class="review__body">
+              <h3 class="review__name">Lily J.Adams</h3>
+              <img class="review__stars" src="assets/icons/stars.svg" alt="5 out of 5 stars" width="101" height="19">
+              <blockquote class="review__quote">
+                <p>“I used to feel nervous about dental appointments, but I felt listened to from the start. My dentist explained the options clearly and gave me time to ask questions. Knowing what to expect <span class="reviews__wide">made such a difference.</span><span class="reviews__narrow">helped me feel much more at ease.</span>”</p>
+              </blockquote>
+              <div class="review__grade">
+                <p>Grade</p>
+                <img class="review__stars-large" src="assets/icons/stars-large.svg" alt="5 out of 5 stars" width="115" height="22">
+              </div>
+            </div>
+          </li>
+
+          <li class="review review--card">
+            <img class="review__avatar" src="assets/images/review-isabella.webp" alt="" width="56" height="56" loading="lazy">
+            <h3 class="review__name">Isabella Moore</h3>
+            <p class="review__label">Grade</p>
+            <img class="review__stars" src="assets/icons/stars.svg" alt="5 out of 5 stars" width="101" height="19">
+          </li>
+        </ul>
+
+        <div class="pager reviews__pager" data-pager>
+          <span class="pager__progress" aria-hidden="true" data-progress><span></span></span>
+          <button type="button" data-slide="1" aria-label="Slide 1" aria-current="true">1</button>
+          <button type="button" data-slide="2" aria-label="Slide 2">2</button>
+        </div>
+      </div>
+    </section>
     <section class="stub" id="faq" aria-label="FAQ"></section>
   </main>
 

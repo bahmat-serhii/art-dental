@@ -16,8 +16,8 @@ npx serve .
 
 ```
 index.html
-css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles
-js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після), journey.js — акордеон кроків
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero, why, care, about, team, journey, smiles, reviews
+js/      main.js — мобільне меню, slider.js — слайдери (лікарі, випадки до/після, відгуки), journey.js — акордеон кроків
 assets/  fonts, icons, images
 ```
 
@@ -38,7 +38,7 @@ assets/  fonts, icons, images
 - [x] Our Team
 - [x] Your Dental Journey
 - [x] Smile Transformations
-- [ ] Testimonials
+- [x] Testimonials
 - [ ] FAQ
 - [ ] Footer
 - [ ] Модальні вікна
