@@ -36,3 +36,20 @@ function markCurrent() {
 
 window.addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
+
+// Відео в About Us: при prefers-reduced-motion лишається тільки обкладинка
+const video = document.querySelector('.about__video video');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateVideo() {
+  if (reducedMotion.matches) {
+    video.removeAttribute('src');
+    video.load(); // повертає обкладинку
+  } else {
+    video.src = video.dataset.src;
+    video.play().catch(() => {}); // браузер може заборонити автозапуск
+  }
+}
+
+reducedMotion.addEventListener('change', updateVideo);
+updateVideo();

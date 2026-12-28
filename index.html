@@ -239,13 +239,12 @@
         </div>
 
         <div class="about__media">
-          <picture class="tinted">
-            <source media="(min-width: 600px)" srcset="assets/images/reception-desktop.webp" width="2282" height="1320">
-            <img src="assets/images/reception-mobile.webp" alt="ART’DENTAL reception desk and waiting area" width="1029" height="1065" loading="lazy">
-          </picture>
-          <button class="about__play" type="button" aria-label="Play video">
-            <img src="assets/icons/play.svg" alt="" width="72" height="72">
-          </button>
+          <div class="about__video tinted">
+            <!-- адреса відео в data-src: main.js підставляє її, лише якщо рух не вимкнено -->
+            <video autoplay muted loop playsinline preload="metadata" width="1140" height="660"
+              poster="assets/images/about-reception-3d-poster.jpg" data-src="assets/images/about-reception-3d.mp4"
+              aria-label="ART’DENTAL reception desk and waiting area"></video>
+          </div>
         </div>
 
         <p class="about__intro">Discover a calm, welcoming environment designed to help you feel comfortable from the moment you arrive.</p>

@@ -42,30 +42,17 @@
   margin-top: 47px;
 }
 
-.about__media picture {
+.about__video {
   aspect-ratio: 343 / 355;
   border-radius: var(--radius-s);
 }
 
-.about__media picture img {
+.about__video video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.about__play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-
-.about__play img {
-  width: 100%;
-  height: 100%;
+  object-position: 70% 50%; /* кадр як на мобільному фото макета */
 }
 
 .about__intro {
@@ -110,7 +97,7 @@
     max-width: 518px;
   }
 
-  .about__media picture {
+  .about__video {
     aspect-ratio: 1141 / 660;
     border-radius: var(--radius-card);
   }
@@ -192,14 +179,9 @@
     margin: 0 0 0 calc(264 * var(--u));
   }
 
-  .about__media picture {
+  .about__video {
     aspect-ratio: 1141 / 660;
     border-radius: calc(20 * var(--u));
-  }
-
-  .about__play {
-    width: calc(72 * var(--u));
-    height: calc(72 * var(--u));
   }
 
   .about__caption {
