@@ -206,7 +206,7 @@
 @media (min-width: 1100px) {
   .reviews {
     --u: min(calc(100vw / 1920), 1px);
-    padding: calc(172 * var(--u)) 0 calc(72 * var(--u));
+    padding: calc(172 * var(--u)) 0 calc(72 * var(--u) - var(--space-2xs));
   }
 
   .reviews__head {
@@ -337,7 +337,7 @@
 
   .reviews__pager {
     position: absolute;
-    bottom: calc(-6 * var(--u));
+    bottom: calc(var(--space-2xs) - 6 * var(--u));
     right: max(0px, calc((100% - 1920px) / 2));
     margin: 0;
     padding: 0 calc(72 * var(--u)) 0 0;
