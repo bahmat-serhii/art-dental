@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="css/why.css">
   <link rel="stylesheet" href="css/care.css">
   <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/team.css">
   <script src="js/main.js" defer></script>
+  <script src="js/team.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -242,8 +244,71 @@
         <p class="about__caption">A Space Where You Feel Safe</p>
       </div>
     </section>
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="team__head">
+        <h2 class="team__title" id="team-title">Meet the People Behind Your Smile</h2>
+        <p class="team__lead">Experienced professionals, a thoughtful approach, and care that starts with understanding you.</p>
+      </div>
+
+      <div class="team__slider" role="group" aria-roledescription="carousel" aria-label="Our Team">
+        <ul class="team__track" tabindex="0">
+          <li class="team__slide doctor doctor--photo">
+            <img class="doctor__photo tinted-img" src="assets/images/doctor-2.webp" alt="A dentist with long fair hair in a white coat" width="836" height="1360" loading="lazy">
+            <img class="doctor__glow doctor__glow--top" src="assets/icons/glow-480.svg" alt="" width="635" height="491">
+            <img class="doctor__glow doctor__glow--side" src="assets/icons/glow-481.svg" alt="" width="635" height="506">
+            <button class="doctor__more" type="button" data-slide="1" aria-label="Show slide 1">
+              <img src="assets/icons/close.svg" alt="" width="40" height="40">
+            </button>
+          </li>
+
+          <li class="team__slide doctor doctor--featured">
+            <picture class="doctor__portrait tinted">
+              <source media="(min-width: 1100px)" srcset="assets/images/team-olivia-desktop.webp" width="934" height="1326">
+              <img src="assets/images/team-olivia-mobile.webp" alt="Dr. Olivia Bennett" width="1032" height="1350" loading="lazy">
+            </picture>
+            <div class="doctor__name">
+              <h3>Dr. Olivia Bennett</h3>
+              <p>Lead Dentist</p>
+            </div>
+            <p class="doctor__stat doctor__stat--experience"><strong>15+</strong> <span>Years of Experience</span></p>
+            <p class="doctor__about">Dedicated to helping patients feel informed, comfortable, and confident throughout their treatment.</p>
+            <button class="button doctor__button" type="button">Book a Visit</button>
+            <div class="doctor__clients">
+              <p class="doctor__stat"><strong>430+</strong> <span>Happy Clients!</span></p>
+              <div class="doctor__avatars" aria-hidden="true">
+                <img src="assets/images/team-client-1.webp" alt="" width="56" height="56">
+                <img src="assets/images/team-client-2.webp" alt="" width="56" height="56">
+                <img src="assets/images/team-client-3.webp" alt="" width="56" height="56">
+                <img src="assets/images/team-client-4.webp" alt="" width="56" height="56">
+              </div>
+            </div>
+          </li>
+
+          <li class="team__slide doctor doctor--photo">
+            <img class="doctor__photo tinted-img" src="assets/images/doctor-3.webp" alt="A grey-haired dentist in a white coat" width="836" height="1360" loading="lazy">
+            <button class="doctor__more" type="button" data-slide="3" aria-label="Show slide 3">
+              <img src="assets/icons/close.svg" alt="" width="40" height="40">
+            </button>
+          </li>
+
+          <!-- Четверте фото лише визирає з-за краю на десктопі, окремої позиції в лічильнику не має -->
+          <li class="team__slide doctor doctor--photo doctor--peek" aria-hidden="true">
+            <img class="doctor__photo tinted-img" src="assets/images/doctor-4.webp" alt="" width="518" height="1024" loading="lazy">
+          </li>
+        </ul>
+
+        <div class="team__footer">
+          <p class="team__note">We’re here to listen, answer your questions, and help you feel confident about your dental care.</p>
+          <div class="team__pager">
+            <span class="team__progress" aria-hidden="true"><span></span></span>
+            <button type="button" data-slide="1" aria-label="Slide 1">1</button>
+            <button type="button" data-slide="2" aria-label="Slide 2" aria-current="true">2</button>
+            <button type="button" data-slide="3" aria-label="Slide 3">3</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
-    <section class="stub" id="team" aria-label="Our Team"></section>
     <section class="stub" id="journey" aria-label="Your Dental Journey"></section>
     <section class="stub" id="smile-transformations" aria-label="Smile Transformations"></section>
     <section class="stub" id="testimonials" aria-label="Testimonials"></section>

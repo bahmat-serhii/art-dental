@@ -1,0 +1,484 @@
+/* ---------- Мобільна версія (макет 375) ---------- */
+
+.team {
+  padding: 64px 0;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.team__head,
+.team__footer {
+  padding: 0 var(--space-m);
+}
+
+.team__title {
+  max-width: 320px;
+  margin: 0 0 0 -2px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.team__lead {
+  margin-top: var(--space-s);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+/* Горизонтальна прокрутка живе всередині, сторінка вбік не їздить */
+.team__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  margin: 55px 0 0;
+  padding: 0 var(--space-m);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--space-m);
+  scrollbar-width: none;
+}
+
+.team__track::-webkit-scrollbar {
+  display: none;
+}
+
+.team__track:focus-visible {
+  outline-offset: -2px;
+}
+
+.team__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* один свайп — один лікар */
+}
+
+.doctor--photo {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 343 / 450;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+}
+
+.doctor__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Режим luminosity на фоні --color-bg дає те саме тонування, що й у макеті */
+.tinted-img {
+  mix-blend-mode: luminosity;
+}
+
+.doctor__glow,
+.doctor__more,
+.doctor--peek {
+  display: none;
+}
+
+.doctor--featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "photo photo"
+    "about about"
+    "experience clients"
+    "button button";
+  align-content: start;
+}
+
+.doctor__portrait {
+  grid-area: photo;
+  aspect-ratio: 343 / 450;
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+}
+
+.doctor__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.doctor__name {
+  position: relative;
+  z-index: 1;
+  grid-area: photo;
+  align-self: end;
+  padding: 0 13px 14px;
+}
+
+.doctor__name h3 {
+  margin: 0;
+  color: var(--color-dark);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 21px;
+  letter-spacing: -0.05em;
+}
+
+.doctor__name p {
+  margin-top: var(--space-2xs);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.doctor__about {
+  grid-area: about;
+  margin-top: var(--space-m);
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.doctor__stat {
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.doctor__stat strong {
+  display: block;
+  color: var(--color-dark);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.doctor__stat--experience {
+  grid-area: experience;
+  margin-top: var(--space-xl);
+}
+
+.doctor__clients {
+  grid-area: clients;
+  margin-top: var(--space-xl);
+}
+
+.doctor__avatars {
+  display: none;
+}
+
+.doctor__button {
+  grid-area: button;
+  margin-top: 42px;
+}
+
+.team__note {
+  display: none;
+}
+
+.team__footer {
+  margin-top: var(--space-l);
+}
+
+.team__pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+}
+
+.team__progress {
+  width: 97px;
+  height: 3px;
+  margin: 12px 20px 0 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.team__progress span {
+  display: block;
+  width: 66.7%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-brand);
+  transition: width 0.3s;
+}
+
+.team__pager button {
+  min-width: 17px;
+  color: var(--color-bg);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.05em;
+}
+
+.team__pager button[aria-current="true"] {
+  color: var(--color-dark);
+}
+
+/* ---------- Планшет (окремого макета немає) ---------- */
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .team {
+    padding: 96px 0 64px;
+  }
+
+  .team__head,
+  .team__footer {
+    padding: 0 var(--space-xl);
+  }
+
+  .team__title {
+    max-width: 520px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .team__lead {
+    max-width: 443px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  /* Активна картка по центру, сусідні визирають з боків */
+  .team__track {
+    padding: 0 max(var(--space-xl), 50% - 220px);
+    scroll-padding-left: max(var(--space-xl), 50% - 220px);
+  }
+
+  .doctor--photo,
+  .doctor__portrait {
+    border-radius: var(--radius-card);
+  }
+
+  .team__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .team__note {
+    display: block;
+    max-width: 446px;
+    font-size: 21px;
+    line-height: 19px;
+    letter-spacing: -0.05em;
+  }
+
+  .team__pager {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1218) ---------- */
+
+@media (min-width: 1100px) {
+  .team {
+    /* --u масштабує композицію, --c — картки (щоб текст лишався читабельним) */
+    --u: min(calc(100vw / 1920), 1px);
+    --c: clamp(0.78px, calc(100vw / 1920), 1px);
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: calc(172 * var(--u)) 0 calc(69 * var(--u));
+  }
+
+  .team__head,
+  .team__footer {
+    padding: 0 calc(72 * var(--u));
+  }
+
+  .team__title {
+    position: relative;
+    top: calc(5 * var(--u));
+    max-width: none;
+    margin: 0 0 0 calc(748 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(85 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .team__lead {
+    max-width: max(340px, calc(445 * var(--u)));
+    margin: calc(8 * var(--u)) 0 0 calc(752 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  /* Активна картка стає на місце широкої картки макета (x = 514) */
+  .team__track {
+    gap: calc(24 * var(--c));
+    margin-top: calc(80 * var(--u));
+    padding: 0 calc(72 * var(--c)) 0 calc(514 * var(--c));
+    scroll-padding-left: calc(514 * var(--c));
+  }
+
+  .team__slide {
+    flex: none;
+    height: calc(680 * var(--c));
+  }
+
+  .doctor--photo {
+    display: block;
+    width: calc(418 * var(--c));
+    aspect-ratio: auto;
+    border-radius: calc(20 * var(--c));
+  }
+
+  .doctor--photo img.doctor__glow {
+    position: absolute;
+    display: block;
+    max-width: none;
+    width: 151.9%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .doctor__glow--top {
+    top: -30.7%;
+    left: -19.4%;
+  }
+
+  .doctor__glow--side {
+    top: -3%;
+    left: -66.3%;
+    rotate: -80.81deg;
+  }
+
+  .doctor__more {
+    position: absolute;
+    display: block;
+    right: calc(5 * var(--c));
+    bottom: calc(16 * var(--c));
+    width: calc(40 * var(--c));
+    height: calc(40 * var(--c));
+    border-radius: 50%;
+  }
+
+  .doctor--featured {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: calc(731 * var(--c));
+    padding: calc(32 * var(--c)) calc(16 * var(--c)) calc(32 * var(--c)) calc(444 * var(--c));
+    border-radius: calc(20 * var(--c));
+    background: var(--color-bg);
+  }
+
+  .doctor__portrait {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 0;
+    width: calc(467 * var(--c));
+    height: calc(663 * var(--c));
+    aspect-ratio: auto;
+    border-radius: calc(20 * var(--c));
+    background: none;
+  }
+
+  .doctor__name {
+    align-self: auto;
+    padding: 0;
+  }
+
+  .doctor__name h3 {
+    font-weight: 500;
+    font-size: calc(28 * var(--c));
+    line-height: 1.07;
+    white-space: nowrap;
+  }
+
+  .doctor__name p,
+  .doctor__about,
+  .doctor__stat {
+    font-size: calc(21 * var(--c));
+    line-height: 0.905;
+  }
+
+  .doctor__name p {
+    margin-top: 0;
+  }
+
+  .doctor__stat strong {
+    margin-bottom: calc(4 * var(--c));
+    font-size: calc(37 * var(--c));
+    line-height: calc(35 * var(--c));
+    letter-spacing: -0.06em;
+  }
+
+  .doctor__stat--experience {
+    margin-top: calc(24 * var(--c));
+  }
+
+  .doctor__about {
+    max-width: calc(270 * var(--c));
+    margin-top: calc(8 * var(--c));
+  }
+
+  .doctor__button {
+    width: calc(192 * var(--c));
+    min-height: calc(63 * var(--c));
+    margin-top: calc(30 * var(--c));
+    font-size: max(16px, calc(20 * var(--c)));
+  }
+
+  .doctor__clients {
+    margin-top: auto;
+  }
+
+  .doctor__avatars {
+    display: flex;
+    margin-top: calc(16 * var(--c));
+  }
+
+  .doctor__avatars img {
+    width: calc(56 * var(--c));
+    height: calc(56 * var(--c));
+  }
+
+  .doctor__avatars img + img {
+    margin-left: calc(-13 * var(--c));
+  }
+
+  .doctor--peek {
+    display: block;
+  }
+
+  .team__footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: calc(45 * var(--u));
+  }
+
+  .team__note {
+    display: block;
+    max-width: max(360px, calc(460 * var(--u)));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+    letter-spacing: -0.05em;
+  }
+
+  .team__pager {
+    margin-top: calc(11 * var(--u));
+  }
+
+  .team__progress {
+    width: calc(295 * var(--u));
+    margin: calc(12 * var(--u)) calc(20 * var(--u)) 0 0;
+  }
+
+  .team__pager button {
+    font-size: max(20px, calc(28 * var(--u)));
+  }
+}
