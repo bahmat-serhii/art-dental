@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/why.css">
+  <link rel="stylesheet" href="css/care.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -181,8 +182,44 @@
       </div>
     </section>
 
+    <section class="care" id="services" aria-labelledby="care-title">
+      <div class="care__head">
+        <h2 class="care__title" id="care-title">Exceptional Care for Every Smile</h2>
+        <p class="care__lead">From preventive care to advanced treatments, we provide personalized dental solutions for a healthy, beautiful smile.</p>
+      </div>
+
+      <div class="care__grid">
+        <article class="service service--general">
+          <div class="service__media tinted">
+            <img src="assets/images/general-dentistry.webp" alt="A smiling patient in a dental chair" width="998" height="1450" loading="lazy">
+          </div>
+          <h3 class="service__title">General Dentistry</h3>
+          <p class="service__text">Comprehensive dental care to prevent, diagnose, and treat oral health problems while preserving your natural smile.</p>
+        </article>
+
+        <article class="service service--implants">
+          <picture class="service__media tinted">
+            <source media="(min-width: 600px)" srcset="assets/images/implants-desktop.webp" width="998" height="974">
+            <img src="assets/images/implants-mobile.webp" alt="Dental implant parts: crowns, abutments and screws" width="1029" height="1002" loading="lazy">
+          </picture>
+          <h3 class="service__title">Dental Implants</h3>
+          <p class="service__text">Restore missing teeth with modern implant solutions designed to bring back comfort, function, and confidence.</p>
+        </article>
+
+        <div class="care__intro">
+          <article class="service service--veneers">
+            <div class="service__media tinted">
+              <img src="assets/images/veneers.webp" alt="A row of dental veneers" width="528" height="476" loading="lazy">
+            </div>
+            <h3 class="service__label"><span>Dental </span>Veneers</h3>
+          </article>
+          <p class="care__note">We believe every smile is unique. Our goal is to make your dental experience comfortable, personalized, and truly exceptional.</p>
+        </div>
+
+        <button class="button care__button" type="button">Find Your Treatment</button>
+      </div>
+    </section>
     <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
-    <section class="stub" id="services" aria-label="Dental Care"></section>
     <section class="stub" id="about" aria-label="About Us"></section>
     <section class="stub" id="team" aria-label="Our Team"></section>
     <section class="stub" id="journey" aria-label="Your Dental Journey"></section>

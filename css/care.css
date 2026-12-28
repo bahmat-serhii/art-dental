@@ -1,0 +1,292 @@
+/* ---------- Мобільна версія (макет 375) ---------- */
+
+.care {
+  padding: 64px var(--space-m);
+  background: var(--color-white);
+}
+
+.care__title {
+  max-width: 320px;
+  margin: 0 0 0 -2px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.care__lead,
+.care__note,
+.service__text,
+.service__label {
+  font-size: 19px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+}
+
+.care__lead {
+  margin-top: var(--space-s);
+}
+
+.care__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 66px;
+}
+
+/* Картка послуги: фото на весь фон, текст поверх */
+.service {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: 15px 15px 14px;
+}
+
+.service__media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--radius-s);
+}
+
+.service__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service--general {
+  aspect-ratio: 343 / 497;
+}
+
+.service--implants {
+  aspect-ratio: 343 / 334;
+}
+
+.service__title {
+  margin: 0;
+  color: var(--color-dark);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 21px;
+  letter-spacing: -0.05em;
+}
+
+.service--general .service__text {
+  max-width: 250px;
+}
+
+/* Повний текст із десктопа довший за мобільний, тому без правого відступу: 3 рядки */
+.service--implants .service__text {
+  margin-right: -10px;
+}
+
+.care__intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.service--veneers {
+  flex: none;
+  justify-content: flex-end;
+  width: 114px;
+  height: 102px;
+  padding: 0 7px 5px;
+}
+
+.service__label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.service__label span {
+  display: none;
+}
+
+.care__note {
+  margin-top: 51px;
+}
+
+.care__button {
+  width: 100%;
+  margin-top: 64px; /* разом із gap дає 104px з макета */
+}
+
+/* ---------- Планшет (окремого макета немає) ---------- */
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .care {
+    padding: 96px var(--space-xl) 64px;
+  }
+
+  .care__title {
+    max-width: 520px;
+    font-size: 64px;
+    line-height: 50px;
+  }
+
+  .care__lead {
+    max-width: 513px;
+    font-size: 21px;
+    line-height: 19px;
+  }
+
+  .care__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px var(--space-l);
+    align-items: end;
+  }
+
+  .service__media {
+    border-radius: var(--radius-card);
+  }
+
+  .care__intro {
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    gap: var(--space-l);
+  }
+
+  .service--veneers {
+    width: 264px;
+    height: 238px;
+    padding: 0 var(--space-m) var(--space-m);
+  }
+
+  .service__label span {
+    display: inline;
+  }
+
+  .care__note {
+    max-width: 323px;
+    margin: 0;
+  }
+
+  .care__button {
+    width: 343px;
+    margin: 0;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1182) ---------- */
+
+@media (min-width: 1100px) {
+  .care {
+    --u: min(calc(100vw / 1920), 1px);
+    padding: calc(177 * var(--u)) calc(72 * var(--u)) calc(72 * var(--u));
+  }
+
+  .care > * {
+    max-width: calc(1776 * var(--u));
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .care__title {
+    max-width: none;
+    margin: 0 0 0 calc(747 * var(--u));
+    font-size: calc(72 * var(--u));
+    line-height: calc(85 * var(--u));
+    letter-spacing: -0.09em;
+    white-space: nowrap;
+  }
+
+  .care__lead {
+    max-width: max(400px, calc(520 * var(--u)));
+    margin: calc(4 * var(--u)) 0 0 calc(753 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .care__grid {
+    grid-template-columns: 753fr 499fr 25fr 499fr;
+    grid-template-rows: 1fr auto;
+    gap: calc(16 * var(--u)) 0;
+    margin-top: calc(80 * var(--u));
+  }
+
+  .service__media {
+    border-radius: calc(20 * var(--u));
+  }
+
+  .service--general,
+  .service--implants {
+    padding: calc(24 * var(--u)) calc(25 * var(--u)) calc(30 * var(--u));
+  }
+
+  .service--general {
+    grid-area: 1 / 2 / 3 / 3;
+    aspect-ratio: 499 / 725;
+  }
+
+  .service--implants {
+    grid-area: 1 / 4 / 3 / 5;
+    align-self: end;
+    aspect-ratio: 499 / 487;
+    padding-left: calc(29 * var(--u));
+    padding-top: calc(30 * var(--u));
+  }
+
+  .service__title {
+    font-weight: 500;
+    font-size: max(20px, calc(28 * var(--u)));
+    line-height: 1.07;
+  }
+
+  .service__text {
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .service--general .service__text,
+  .service--implants .service__text {
+    margin-right: 0;
+    max-width: max(230px, calc(302 * var(--u)));
+  }
+
+  .care__intro {
+    grid-area: 1 / 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .service--veneers {
+    width: max(180px, calc(264 * var(--u)));
+    height: auto;
+    aspect-ratio: 264 / 238;
+    padding: 0 calc(16 * var(--u)) calc(16 * var(--u));
+  }
+
+  .service__label {
+    font-size: max(16px, calc(21 * var(--u)));
+  }
+
+  .service__label span {
+    display: inline;
+  }
+
+  .care__note {
+    max-width: max(260px, calc(330 * var(--u)));
+    margin: 0;
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+  }
+
+  .care__button {
+    grid-area: 2 / 1;
+    align-self: end;
+    justify-self: start;
+    width: max(220px, calc(266 * var(--u)));
+    min-height: max(52px, calc(63 * var(--u)));
+    margin: 0;
+    font-size: max(16px, calc(20 * var(--u)));
+  }
+}
