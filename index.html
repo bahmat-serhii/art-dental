@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ART’DENTAL — Dental clinic</title>
+  <meta name="description" content="Exceptional dental care designed around you">
+  <link rel="icon" href="assets/icons/logo-tooth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="ART’DENTAL, Dental clinic — Home">
+      <img class="logo__tooth" src="assets/icons/logo-tooth.svg" alt="" width="50" height="48">
+      <span class="logo__name" aria-hidden="true">ART’DENTAL</span>
+      <span class="logo__descr" aria-hidden="true">Dental clinic</span>
+      <img class="logo__spark" src="assets/icons/logo-spark.svg" alt="" width="7" height="7">
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#journey">Dental Journey</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </nav>
+
+    <a class="header__contact" href="#contacts">Contact us</a>
+
+    <button class="header__burger" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+      <img src="assets/icons/menu.svg" alt="" width="40" height="40">
+    </button>
+  </header>
+
+  <dialog class="menu" id="mobile-menu" aria-label="Menu">
+    <div class="menu__inner">
+      <div class="menu__top">
+        <a class="logo" href="#home" aria-label="ART’DENTAL, Dental clinic — Home">
+          <img class="logo__tooth" src="assets/icons/logo-tooth.svg" alt="" width="42" height="40">
+          <span class="logo__name" aria-hidden="true">ART’DENTAL</span>
+          <span class="logo__descr" aria-hidden="true">Dental clinic</span>
+          <img class="logo__spark" src="assets/icons/logo-spark.svg" alt="" width="6" height="6">
+        </a>
+        <button class="menu__close" type="button" aria-label="Close menu">
+          <img src="assets/icons/close.svg" alt="" width="40" height="40">
+        </button>
+      </div>
+
+      <nav aria-label="Mobile">
+        <ul class="menu__list">
+          <li><a href="#home" aria-current="true">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#journey">Dental Journey</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </nav>
+
+      <div class="menu__bottom">
+        <div>
+          <address class="menu__contacts">
+            <a class="menu__label" href="#contacts">Contact Us</a>
+            <a href="tel:+489453261818">+48 94 5326 1818</a>
+            <a href="mailto:hello@artdental.example">hello@artdental.example</a>
+          </address>
+          <div class="menu__hours">
+            <p class="menu__label">Opening Hours</p>
+            <p>Monday – Fri:day</p>
+            <p>09:00 – 19:00</p>
+          </div>
+        </div>
+        <ul class="socials socials--menu">
+          <li><a href="#" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="40" height="40"></a></li>
+          <li><a href="#" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="40" height="40"></a></li>
+          <li><a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="40" height="40"></a></li>
+        </ul>
+      </div>
+      <p class="menu__copy">© 2026 ART’DENTAL. All rights reserved.</p>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 600px)" srcset="assets/images/hero-desktop.webp" width="2376" height="1932">
+          <img class="hero__photo" src="assets/images/hero-mobile.webp" alt="" width="1125" height="2031" fetchpriority="high">
+        </picture>
+        <img class="hero__glow hero__glow--tall" src="assets/icons/glow-328.svg" alt="" width="508" height="1146">
+        <img class="hero__glow hero__glow--low" src="assets/icons/glow-330.svg" alt="" width="352" height="559">
+        <img class="hero__glow hero__glow--top" src="assets/icons/glow-329.svg" alt="" width="1046" height="288">
+      </div>
+      <img class="hero__fade hero__fade--top" src="assets/icons/fade-top-mobile.svg" alt="" width="697" height="340">
+      <img class="hero__fade hero__fade--mobile" src="assets/icons/fade-bottom-mobile.svg" alt="" width="745" height="423">
+      <img class="hero__fade hero__fade--desktop" src="assets/icons/fade-bottom-desktop.svg" alt="" width="2101" height="423">
+
+      <div class="hero__content">
+        <div class="doctor-card">
+          <div class="doctor-card__photo">
+            <img src="assets/images/doctor-olivia.webp" alt="Dr. Olivia Bennett" width="123" height="159">
+          </div>
+          <p class="doctor-card__experience"><strong>15+</strong> Years<br><span>of Experience</span></p>
+          <p class="doctor-card__name">Dr. Olivia Bennett<br><span>Lead Dentist</span></p>
+          <a class="doctor-card__more" href="#team" aria-label="Our Team">
+            <img src="assets/icons/arrow.svg" alt="" width="40" height="40">
+          </a>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">Healthier Smile <br>Starts Here</h1>
+        <p class="hero__text">Exceptional dental care designed around you</p>
+        <button class="button hero__button" type="button">Book a Consultation</button>
+      </div>
+
+      <ul class="socials socials--hero">
+        <li><a href="#" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="#" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="40" height="40"></a></li>
+      </ul>
+
+      <p class="hero__wordmark" aria-hidden="true"><span>ART</span>’DENTAL</p>
+
+      <div class="clients-card">
+        <img class="clients-card__bg" src="assets/icons/card-clients.svg" alt="" width="258" height="166">
+        <p class="clients-card__number">5,300+</p>
+        <p class="clients-card__label">Happy Clients!</p>
+        <div class="clients-card__avatars" aria-hidden="true">
+          <img src="assets/images/client-1.webp" alt="" width="56" height="56">
+          <img src="assets/images/client-2.webp" alt="" width="56" height="56">
+          <img src="assets/images/client-3.webp" alt="" width="56" height="56">
+          <img src="assets/images/client-4.webp" alt="" width="56" height="56">
+        </div>
+      </div>
+    </section>
+
+    <!-- Заглушки під наступні кроки: дають пунктам меню цілі для переходу -->
+    <section class="stub" id="why-choose-us" aria-label="Why Choose Us"></section>
+    <section class="stub" id="services" aria-label="Dental Care"></section>
+    <section class="stub" id="about" aria-label="About Us"></section>
+    <section class="stub" id="team" aria-label="Our Team"></section>
+    <section class="stub" id="journey" aria-label="Your Dental Journey"></section>
+    <section class="stub" id="smile-transformations" aria-label="Smile Transformations"></section>
+    <section class="stub" id="testimonials" aria-label="Testimonials"></section>
+    <section class="stub" id="faq" aria-label="FAQ"></section>
+  </main>
+
+  <footer class="stub" id="contacts" aria-label="Contacts"></footer>
+</body>
+</html>

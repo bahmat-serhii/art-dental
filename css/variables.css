@@ -1,0 +1,26 @@
+:root {
+  /* Кольори з Figma */
+  --color-bg: #d7dce4;
+  --color-dark: #181d25;
+  --color-menu-text: #383838;
+  --color-text: #4c4c4c;
+  --color-white: #fff;
+  --color-brand: #0093f4;
+
+  /* Шрифти */
+  --font-display: "Ysabeau SC", serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --font-numeric: "Inter", system-ui, sans-serif;
+
+  /* Відступи */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+
+  /* Радіуси */
+  --radius-card: 20px;
+  --radius-pill: 60px;
+}

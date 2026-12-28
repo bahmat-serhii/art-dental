@@ -1,0 +1,54 @@
+# ART’DENTAL
+
+Лендинг стоматології. HTML, CSS і JavaScript без фреймворків та без збірки.
+
+Макет: [Figma](https://www.figma.com/design/TLMLaQ5QTgMBBLgIVzGwoE/), сторінка Page 1.
+
+## Запуск
+
+Відкрийте `index.html` у браузері або підніміть локальний сервер:
+
+```
+npx serve .
+```
+
+## Структура
+
+```
+index.html
+css/     fonts, variables (кольори, шрифти, відступи, радіуси), base, header, hero
+js/      main.js — мобільне меню
+assets/  fonts, icons, images
+```
+
+## Брейкпоінти
+
+| Ширина      | Макет                                          |
+| ----------- | ---------------------------------------------- |
+| від 1100 px | десктоп 1920, пропорційно зменшується          |
+| 600–1099 px | планшет (окремого макета немає, адаптація)     |
+| до 599 px   | мобільний 375                                  |
+
+## Стан
+
+- [x] Header, Home, мобільне меню
+- [ ] Why Choose Us
+- [ ] Dental Care
+- [ ] About Us
+- [ ] Our Team
+- [ ] Your Dental Journey
+- [ ] Smile Transformations
+- [ ] Testimonials
+- [ ] FAQ
+- [ ] Footer
+- [ ] Модальні вікна
+
+Нереалізовані секції є в `index.html` порожніми заглушками, щоб пункти меню мали куди вести.
+
+## Що треба замінити перед публікацією
+
+- посилання на WhatsApp, Telegram, Instagram (зараз `#`);
+- телефон та email із макета (`hello@artdental.example` — приклад);
+- текст «Monday – Fri:day» перенесено з макета дослівно.
+
+Шрифти Ysabeau SC, Onest та Inter — з Google Fonts (SIL Open Font License), лежать локально.

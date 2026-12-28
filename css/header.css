@@ -1,0 +1,234 @@
+/* ---------- Мобільний і планшетний header (макет 375) ---------- */
+
+.header {
+  position: absolute;
+  z-index: 10;
+  top: var(--space-l);
+  left: var(--space-m);
+  right: var(--space-m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 var(--space-2xs) 0 var(--space-m);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+}
+
+.nav,
+.header__contact {
+  display: none;
+}
+
+.header__burger {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ---------- Логотип: усі розміри пропорційні --k (1 = 133×48) ---------- */
+
+.logo {
+  --k: 0.8333;
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(133px * var(--k));
+  height: calc(48px * var(--k));
+  color: var(--color-brand);
+}
+
+.logo > * {
+  position: absolute;
+}
+
+.logo__tooth {
+  top: 0;
+  left: 0;
+  width: calc(49.82px * var(--k));
+  height: calc(48px * var(--k));
+}
+
+.logo__name {
+  top: calc(4.54px * var(--k));
+  left: calc(7.75px * var(--k));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(22px * var(--k));
+  line-height: normal;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.logo__descr {
+  top: calc(34px * var(--k));
+  left: calc(41px * var(--k));
+  font-size: calc(11px * var(--k));
+  line-height: calc(9px * var(--k));
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.logo__spark {
+  top: calc(34.8px * var(--k));
+  left: calc(105.07px * var(--k));
+  width: calc(7.25px * var(--k));
+  height: calc(7.2px * var(--k));
+}
+
+/* ---------- Мобільне меню (макет 1:674) ---------- */
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-menu-text);
+}
+
+.menu__inner {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m) var(--space-m);
+}
+
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.menu__close img {
+  rotate: -90deg;
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  margin-top: 40px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 37px;
+  letter-spacing: -5px;
+}
+
+.menu__list a {
+  display: block;
+  padding-right: 5px; /* компенсує від’ємний трекінг останньої літери */
+  white-space: nowrap;
+}
+
+.menu__list a[aria-current="true"] {
+  margin-bottom: -9px;
+  padding-bottom: 9px;
+  background: url("../assets/icons/underline.svg") left bottom / 100% 1px no-repeat;
+}
+
+.menu__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-xl);
+  font-size: 18px;
+  line-height: 23px;
+  letter-spacing: -0.05em;
+}
+
+.menu__contacts,
+.menu__hours {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.menu__hours {
+  margin-top: var(--space-m);
+}
+
+.menu__label {
+  margin-bottom: var(--space-2xs);
+}
+
+.menu__copy {
+  margin-top: 37px;
+  color: var(--color-text);
+  font-size: 14px;
+  letter-spacing: -0.06em;
+}
+
+/* ---------- Десктоп (макет 1920) ---------- */
+
+@media (min-width: 1100px) {
+  .header {
+    /* 1u = 1px макета 1920, на вужчих екранах пропорційно менший */
+    --u: min(calc(100vw / 1920), 1px);
+    top: calc(22 * var(--u));
+    left: 0;
+    right: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    max-width: 1920px;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 calc(71 * var(--u)) 0 calc(72 * var(--u));
+    border-radius: 0;
+    background: none;
+    font-size: max(14px, calc(18 * var(--u)));
+    line-height: 1.278;
+    letter-spacing: -0.05em;
+  }
+
+  .header__burger {
+    display: none;
+  }
+
+  .header > .logo {
+    --k: 1;
+    margin-top: 5px;
+  }
+
+  .nav {
+    display: block;
+    margin-left: calc(515 * var(--u) - 133px);
+  }
+
+  .nav__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(2, max(110px, calc(144 * var(--u))));
+    row-gap: var(--space-2xs);
+  }
+
+  .nav a:hover {
+    color: var(--color-brand);
+  }
+
+  .header__contact {
+    display: block;
+    margin-left: auto;
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+}

@@ -1,0 +1,361 @@
+/* ---------- Мобільний і планшетний hero (макет 375×812) ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(216.5vw, max(100svh, 700px));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-bg);
+}
+
+.hero__media {
+  position: absolute;
+  z-index: -3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 83.4%; /* 677 з 812 */
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero__glow,
+.hero__fade--desktop {
+  display: none;
+}
+
+.hero__fade {
+  position: absolute;
+  z-index: -2;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.hero__fade--top {
+  top: -161px;
+  left: calc(50% - 330px);
+  width: 696px;
+  rotate: 180deg;
+}
+
+.hero__fade--mobile {
+  bottom: -153px;
+  left: -65.7%;
+  width: 198.6%;
+}
+
+.hero__content {
+  padding: 0 var(--space-m) 14px;
+}
+
+.doctor-card,
+.socials--hero,
+.hero__wordmark,
+.clients-card {
+  display: none;
+}
+
+.hero__title {
+  margin-left: -6px;
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(48px, 15.47vw, 88px);
+  line-height: 0.741; /* крок рядків 43px при кеглі 58px */
+  letter-spacing: -0.086em;
+}
+
+.hero__text {
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: -1px;
+}
+
+.hero__button {
+  width: 100%;
+  margin-top: 32px;
+}
+
+/* ---------- Планшет ---------- */
+
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .hero__content {
+    padding: 0 var(--space-xl) var(--space-xl);
+  }
+
+  .hero__text {
+    font-size: 21px;
+  }
+
+  .hero__button {
+    width: 343px;
+  }
+
+  .hero__fade--top {
+    display: none;
+  }
+
+  /* фіксована висота, щоб затемнення не накривало обличчя */
+  .hero__fade--mobile {
+    height: 460px;
+  }
+}
+
+/* ---------- Десктоп (макет 1920×1100) ---------- */
+
+@media (min-width: 1100px) {
+  .hero {
+    /* --u масштабує композицію, --c — картки (щоб текст лишався читабельним) */
+    --u: min(calc(100vw / 1920), 1px);
+    --c: clamp(0.82px, calc(100vw / 1920), 1px);
+    display: block;
+    max-width: 1920px;
+    height: calc(1100 * var(--u));
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .hero__media {
+    left: auto;
+    right: 0;
+    width: 61.875%; /* 1188 з 1920 */
+    height: auto;
+    aspect-ratio: 1188 / 966;
+  }
+
+  .hero__glow {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .hero__glow--tall {
+    top: -30.06%;
+    left: -31.35%;
+    width: 42.74%;
+  }
+
+  .hero__glow--low {
+    top: 48.09%;
+    left: -18.22%;
+    width: 29.61%;
+  }
+
+  .hero__glow--top {
+    top: -13.12%;
+    left: -29.7%;
+    width: 88.07%;
+    rotate: -73.37deg;
+  }
+
+  .hero__fade--top,
+  .hero__fade--mobile {
+    display: none;
+  }
+
+  .hero__fade--desktop {
+    display: block;
+    top: calc(813.7 * var(--u));
+    left: -4.7%;
+    width: 109.4%;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: calc(138 * var(--u)) 0 0 calc(72 * var(--u));
+  }
+
+  .hero__title {
+    margin: calc(52 * var(--u) - 31.5 * var(--u)) 0 0 calc(-7 * var(--u));
+    font-size: calc(88 * var(--u));
+    line-height: 0.716; /* крок рядків 63px при кеглі 88px */
+    letter-spacing: -0.09em;
+  }
+
+  .hero__text {
+    margin: calc(15 * var(--u)) 0 0 calc(-2 * var(--u));
+    font-size: max(16px, calc(21 * var(--u)));
+    line-height: 0.905;
+    letter-spacing: -0.05em;
+  }
+
+  .hero__button {
+    width: max(220px, calc(264 * var(--u)));
+    min-height: max(52px, calc(63 * var(--u)));
+    margin-top: calc(48 * var(--u));
+    font-size: max(16px, calc(20 * var(--u)));
+  }
+
+  /* Картка лікаря: 312×167 */
+  .doctor-card {
+    position: relative;
+    display: block;
+    width: calc(312 * var(--c));
+    height: calc(167 * var(--c));
+    background: url("../assets/icons/card-doctor.svg") center / 100% 100% no-repeat;
+    font-size: calc(17 * var(--c));
+    line-height: 1.25;
+    letter-spacing: -0.06em;
+  }
+
+  .doctor-card > * {
+    position: absolute;
+  }
+
+  .doctor-card__photo {
+    top: calc(4 * var(--c));
+    left: calc(4 * var(--c));
+    width: calc(123 * var(--c));
+    height: calc(159 * var(--c));
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+
+  .doctor-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Тонування з макета: заливка в режимі color */
+  .doctor-card__photo::after,
+  .clients-card__avatars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    mix-blend-mode: color;
+  }
+
+  .doctor-card__experience {
+    top: calc(12 * var(--c));
+    left: calc(143 * var(--c));
+    color: var(--color-dark);
+  }
+
+  .doctor-card__experience strong {
+    font-family: var(--font-numeric);
+  }
+
+  .doctor-card__experience span,
+  .doctor-card__name span {
+    color: var(--color-text);
+  }
+
+  .doctor-card__name {
+    top: calc(119 * var(--c));
+    left: calc(143 * var(--c));
+    color: var(--color-dark);
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  .doctor-card__more {
+    top: calc(8 * var(--c));
+    right: calc(8 * var(--c));
+    width: calc(40 * var(--c));
+    border-radius: 50%;
+  }
+
+  .socials--hero {
+    position: absolute;
+    display: flex;
+    top: calc(138 * var(--u));
+    right: calc(72 * var(--u));
+  }
+
+  .hero__wordmark {
+    position: absolute;
+    display: block;
+    top: calc(726 * var(--u));
+    left: calc(65 * var(--u));
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: calc(196.676 * var(--u));
+    line-height: calc(258 * var(--u));
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero__wordmark span {
+    margin-right: calc(15 * var(--u));
+  }
+
+  /* Картка клієнтів: 258×166 */
+  .clients-card {
+    position: absolute;
+    display: block;
+    top: calc(764 * var(--u));
+    right: calc(72 * var(--u));
+    width: calc(258 * var(--c));
+    height: calc(166 * var(--c));
+  }
+
+  .clients-card > * {
+    position: absolute;
+  }
+
+  .clients-card__bg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    scale: 1 -1; /* у макеті фігура віддзеркалена по вертикалі */
+  }
+
+  .clients-card__number {
+    top: calc(11 * var(--c));
+    left: calc(14 * var(--c));
+    color: var(--color-dark);
+    font-weight: 500;
+    font-size: calc(37 * var(--c));
+    line-height: calc(35 * var(--c));
+    letter-spacing: -0.06em;
+  }
+
+  .clients-card__label {
+    top: calc(51 * var(--c));
+    left: calc(15 * var(--c));
+    font-size: calc(17 * var(--c));
+    letter-spacing: -0.06em;
+  }
+
+  .clients-card__avatars {
+    top: calc(97 * var(--c));
+    left: calc(12 * var(--c));
+    display: flex;
+    isolation: isolate;
+  }
+
+  .clients-card__avatars img {
+    width: calc(56 * var(--c));
+    height: calc(56 * var(--c));
+  }
+
+  .clients-card__avatars img + img {
+    margin-left: calc(-13 * var(--c));
+  }
+
+  .clients-card__avatars::after {
+    inset: calc(4 * var(--c)) 0;
+  }
+}
